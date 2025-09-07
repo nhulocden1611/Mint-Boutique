@@ -1,0 +1,672 @@
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #303a38;
+}
+
+.titleadd {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303a38;
+  position: relative;
+  left: -40px;
+  bottom: -20px;
+}
+
+.title1 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303a38;
+  padding-top: 50px;
+}
+
+.filter {
+  margin-top: -20px;
+  /* Giảm khoảng cách trên để sát hơn */
+  font-size: 14px;
+  /* Thay đổi kích thước phông chữ nếu cần */
+  color: #303a38;
+  /* Để giữ màu sắc nhất quán */
+  font-weight: bold;
+  /* Để làm nổi bật chữ "Lọc" */
+}
+
+.table-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0px;
+  box-sizing: border-box;
+  position: relative;
+  /* Để có thể điều chỉnh vị trí của bảng */
+  bottom: 10;
+  /* Cố định vị trí ở dưới cùng */
+  margin-top: calc(60vh - 400px - -10px);
+  /* Điều chỉnh khoảng cách với lề dưới */
+  margin-left: 0px;
+  /* Dịch bảng sang trái */
+  max-height: 800px;
+  /* giới hạn chiều cao của bảng */
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.btn-primary:hover {
+  background-color: #303a38;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollable table container */
+.table-scrollable {
+  max-height: 290px;
+  /* Đặt chiều cao cố định */
+  overflow-y: auto;
+  /* Cho phép cuộn dọc */
+
+}
+
+/* Table styling */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+.button-container {
+  position: relative;
+  top: -15px;
+  left: -30px;
+}
+
+.product-table th,
+.product-table td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 12px;
+
+}
+
+.product-table td {
+  padding: 5px 10px;
+  /* Giảm padding cho các ô dữ liệu */
+  line-height: 1;
+  /* Giảm chiều cao dòng để hàng nhỏ hơn */
+  border: 1px solid #ddd;
+  /* Đường viền màu xám nhạt */
+  border-collapse: collapse;
+}
+
+.product-table th {
+  background-color: #303a38;
+  color: white;
+}
+
+.product-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.product-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.product-table th {
+  position: sticky;
+  /* Cố định header */
+  top: 0;
+  /* Đẩy header lên trên cùng */
+  z-index: 1;
+  /* Đảm bảo header nằm trên nội dung */
+}
+
+/* Thêm khoảng cách giữa hai bảng */
+.table-container.pt-5 {
+  margin-top: -20px;
+  /* Khoảng cách giữa bảng đầu và bảng thứ hai */
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 10px 10px 10px 10px;
+  color: #303a38;
+}
+
+.input {
+  height: 30px;
+  /* Giảm chiều cao */
+  width: 75%;
+  /* Giảm chiều rộng nếu cần */
+  max-width: 250px;
+  /* Giảm chiều rộng tối đa nếu cần */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  outline: none;
+  margin-bottom: 80px;
+  /* Giảm khoảng cách dưới */
+  color: #303a38;
+}
+
+.input-field .input:focus,
+.input-field .input:valid {
+  border-bottom: 1px solid #303a38;
+}
+
+/* Button styling */
+.btn-primary {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  /* Thay đổi kích thước phông chữ cho nút */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+  margin-top: 20px;
+}
+
+.input-row {
+  display: flex;
+  /* Sử dụng flexbox để sắp xếp các trường trên một hàng */
+  justify-content: space-between;
+  /* Phân bổ khoảng cách đều giữa các trường */
+  margin-bottom: -20px;
+  /* Khoảng cách giữa các hàng */
+}
+
+.unit {
+  margin-left: 5px;
+  /* Khoảng cách giữa input và đơn vị */
+  font-weight: bold;
+  /* In đậm đơn vị */
+  color: #303a38;
+  /* Màu chữ */
+  font-size: 15px;
+  position: relative;
+  top: -35px;
+  left: -40px;
+}
+
+/* Label căn trái */
+.input-field label {
+  position: absolute;
+  top: 0;
+  /* Đặt label ngang với input */
+  left: 0;
+  /* Đặt label ở bên trái */
+  transform: translateY(-50%);
+  /* Căn giữa theo chiều dọc */
+  color: #303a38;
+  pointer-events: none;
+  /* Đảm bảo label không ảnh hưởng đến tương tác */
+  transition: all 0.3s ease;
+  /* Hiệu ứng chuyển đổi */
+}
+
+.input-field .input:focus+label,
+.input-field .input:valid+label {
+  top: -10px;
+  /* Di chuyển label lên trên khi input được focus */
+  font-size: 14px;
+  /* Thu nhỏ label */
+  color: #303a38;
+  /* Đổi màu khi focus */
+}
+
+/* Định dạng chung cho modal */
+.modal-box {
+  position: relative;
+  /* Để định vị nút Close */
+
+}
+
+.input-field {
+  flex: 1;
+  /* Mỗi trường sẽ có cùng một độ rộng */
+  margin-right: 10px;
+  /* Khoảng cách bên phải giữa các trường */
+  font-size: 14px;
+}
+
+.input-field:last-child {
+  margin-right: 0;
+  /* Bỏ margin phải cho trường cuối cùng */
+}
+
+.button {
+  display: inline-block;
+  /* Đảm bảo các nút hiển thị inline */
+  padding: 10px 15px;
+  /* Thêm khoảng cách cho nút */
+  text-decoration: none;
+  /* Bỏ gạch chân cho liên kết */
+  border-radius: 4px;
+  /* Bo góc nút */
+  color: white;
+  /* Màu chữ trắng */
+  font-size: 10px;
+  /* Kích thước phông chữ */
+  transition: background-color 0.3s ease;
+  /* Hiệu ứng chuyển màu nền */
+  margin: 5px;
+}
+
+.btn-primary {
+  background-color: #303a38;
+  /* Màu xanh cho nút thêm */
+}
+
+.btn-danger {
+  background-color: #303a38;
+  /* Màu vàng cho nút sửa */
+}
+
+.btn-success {
+  background-color: #303a38;
+  /* Màu xanh cho nút thêm */
+}
+
+.btn-danger:hover {
+  background-color: #676c71;
+  /* Hiệu ứng hover cho nút sửa */
+}
+
+.btn-primary:hover {
+  background-color: #5f6266;
+  /* Hiệu ứng hover cho nút chi tiết */
+}
+
+.btn-success:hover {
+  background-color: #56595b;
+  /* Màu xanh cho nút thêm */
+}
+
+/* modal*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Đảm bảo overlay phủ toàn màn hình */
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  /* Tăng độ mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+}
+
+.modal-box {
+  background: white;
+  padding-left: 70px;
+  /* Tăng padding */
+  border-radius: 10px;
+  width: 600px;
+  /* Tăng độ rộng */
+  height: 600px;
+  /* Tăng chiều cao */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  /* Tăng độ bóng */
+  text-align: center;
+  overflow-y: auto;
+  /* Thêm cuộn dọc nếu nội dung quá dài */
+  position: relative;
+  left: 100px;
+}
+
+.modal-box .btn-primary {
+  padding: 10px 15px;
+  /* Giảm padding */
+  font-size: 12px;
+  /* Giảm kích thước chữ */
+  margin-top: -70px;
+  /* Dịch nút lên trên thêm */
+  position: relative;
+  /* Giữ nguyên vị trí so với modal */
+}
+
+.modal-box button {
+  padding: 15px 30px;
+  /* Tăng kích thước nút */
+  border: none;
+  background-color: #303a38;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px;
+  /* Tăng kích thước chữ */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  /* Thêm hiệu ứng hover */
+}
+
+/* Nút Close */
+.modal-box .close-btn {
+  position: absolute;
+  top: 5px;
+  /* Căn chỉnh nút ở góc trên */
+  right: 10px;
+  /* Căn chỉnh nút ở góc phải */
+  background: none;
+  border: none;
+  padding: 10px;
+  /* Thêm padding để nút lớn hơn */
+  font-size: 20px;
+  /* Kích thước chữ */
+  color: #303a38;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+/* Căn chỉnh khoảng cách bảng để phù hợp với ô tìm kiếm */
+.table-container {
+  margin-top: 70px;
+  /* Thêm khoảng cách giữa thanh tìm kiếm và bảng */
+}
+
+
+.pagination-actions {
+  display: flex;
+  /* Sử dụng flexbox để sắp xếp các phần tử trong hàng */
+  justify-content: center;
+  /* Căn giữa cả nút "Thêm sản phẩm" và phần phân trang */
+  align-items: center;
+  /* Căn giữa theo chiều dọc */
+  margin-top: 20px;
+  /* Thêm khoảng cách phía trên cho phần phân trang */
+  flex-wrap: wrap;
+  /* Đảm bảo các phần tử tự động xuống dòng trên màn hình nhỏ */
+}
+
+
+.add-product-button {
+  font-size: 10px;
+}
+
+/* Nút "Thêm sản phẩm" */
+.add-product-container {
+  flex: 1;
+  /* Chiếm một phần không gian ở bên trái */
+  text-align: left;
+  /* Căn nút "Thêm sản phẩm" về phía trái */
+  justify-content: center;
+  /* Căn giữa các nút phân trang */
+}
+
+/* Phần chứa phân trang */
+.pagination-container {
+  flex: 0;
+  /* Chiếm không gian ở giữa */
+  display: flex;
+  /* Sử dụng flexbox để căn chỉnh các nút phân trang */
+  justify-content: center;
+  /* Căn giữa các nút phân trang */
+
+}
+
+/* Nút phân trang */
+.pagination .page-item {
+  display: inline-block;
+  /* Hiển thị các nút phân trang theo hàng ngang */
+  /* Thêm khoảng cách ngang giữa các nút */
+}
+
+.pagination {
+  position: relative;
+  left: -20px;
+  top: -5px;
+}
+
+.pagination .page-link {
+  border: 1px solid #ccc;
+  /* Thêm viền màu xám cho nút */
+  background-color: #f1f1f1;
+  /* Màu nền mặc định cho nút */
+  color: #303a38;
+  /* Màu chữ xanh đậm */
+  font-size: 14px;
+  /* Kích thước chữ của nút */
+  transition: all 0.3s ease;
+  /* Hiệu ứng mượt khi thay đổi trạng thái nút */
+}
+
+.pagination .page-link:hover {
+  background-color: #dcdcdc;
+  /* Thay đổi màu nền khi di chuột qua nút */
+  color: #303a38;
+  /* Giữ màu chữ xanh đậm khi hover */
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #303a38;
+  /* Màu nền xanh đậm cho nút đang được chọn */
+  color: white;
+  /* Màu chữ trắng cho nút đang được chọn */
+  border-color: #303a38;
+  /* Đổi màu viền của nút được chọn */
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #ccc;
+  /* Màu chữ xám nhạt cho nút bị vô hiệu hóa */
+  pointer-events: none;
+  /* Không cho phép nhấn vào nút bị vô hiệu hóa */
+  background-color: #f9f9f9;
+  /* Màu nền nhạt cho nút bị vô hiệu hóa */
+}
+
+/* Phần chứa bảng */
+.table-container {
+  margin-top: 20px;
+  /* Thêm khoảng cách phía trên cho bảng */
+  text-align: center;
+  /* Căn giữa bảng */
+}
+
+.table-scrollable {
+  max-height: 600px;
+  /* Giới hạn chiều cao của bảng và cho phép cuộn */
+  overflow-y: auto;
+  /* Làm bo góc bảng */
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.add-product-container {
+  flex-basis: auto;
+  /* Chiếm không gian tự động theo nội dung */
+  text-align: left;
+  /* Căn nút "Thêm sản phẩm" về phía trái */
+
+}
+
+.pagination-container {
+  flex-basis: auto;
+  /* Chiếm không gian tự động theo nội dung */
+  justify-content: center;
+  /* Căn giữa phần phân trang */
+  display: flex;
+  /* Hiển thị các nút phân trang theo hàng ngang */
+  gap: 10px;
+  /* Tạo khoảng cách giữa các nút phân trang */
+}
+
+.tooltip-error {
+  color: red;
+  position: relative;
+  top: -60px;
+  text-align: left;
+}
+
+.header-container {
+  display: flex;
+  /* Sử dụng Flexbox để sắp xếp các phần tử ngang hàng */
+  justify-content: space-between;
+  /* Đẩy hai phần tử về hai bên (trái và phải) */
+  align-items: center;
+  /* Căn giữa các phần tử theo chiều dọc */
+  margin-bottom: 20px;
+  /* Thêm khoảng cách bên dưới container */
+}
+
+/* Nút "Thêm khuyến mãi" */
+.add-product-button {
+  padding: 10px 10px;
+  /* Khoảng cách bên trong nút (top-bottom: 10px, left-right: 20px) */
+  font-size: 12px;
+  /* Kích thước chữ */
+  background-color: #303a38;
+  /* Màu nền của nút */
+  color: #fff;
+  /* Màu chữ trắng */
+  border: none;
+  /* Loại bỏ đường viền mặc định */
+  border-radius: 5px;
+  /* Bo tròn góc nút */
+  cursor: pointer;
+  /* Thay đổi con trỏ thành dạng "tay" khi hover */
+  transition: background-color 0.3s ease;
+  /* Hiệu ứng chuyển đổi màu nền khi hover */
+  position: relative;
+  top: 50px;
+}
+
+.add-product-button:hover {
+  background-color: #68696b;
+  /* Đổi màu nền khi người dùng hover vào nút */
+}
+
+/* Container phần "Tìm kiếm" */
+.search-container {
+  display: flex;
+  /* Sử dụng Flexbox để căn chỉnh phần text "Tìm Kiếm" và ô nhập cùng hàng */
+  align-items: center;
+  /* Căn giữa theo chiều dọc */
+}
+
+/* Văn bản "Tìm Kiếm:" */
+.search-container p {
+  font-weight: bold;
+  /* Tăng độ đậm cho chữ */
+  color: #303a38;
+  position: relative;
+  top: 65px;
+  left: -7px;
+}
+
+/* Ô nhập tìm kiếm */
+.search-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  /* Kích thước chữ trong ô nhập */
+  width: 250px;
+  /* Đặt độ rộng cố định cho ô nhập */
+  outline: none;
+  position: relative;
+  top: 93px;
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    /* Đổi hướng Flexbox thành cột dọc trên màn hình nhỏ */
+    align-items: stretch;
+    /* Đảm bảo các phần tử giãn đều chiều ngang */
+  }
+}
+.employee-image {
+  width: 50px;  /* Đặt chiều rộng ảnh */
+  height: 50px; /* Đặt chiều cao ảnh */
+  object-fit: cover; /* Giữ tỉ lệ ảnh và cắt nếu cần */
+  border-radius: 5px; /* Bo tròn nhẹ các góc */
+  display: block;
+  margin: auto;
+}
+.small-employee-image {
+  width: 200px;  /* Giảm kích thước ảnh nhỏ nhất có thể */
+  height: 200px;
+  object-fit: cover; /* Giữ tỷ lệ ảnh mà không bị méo */
+  border-radius: 5%; /* Bo tròn ảnh */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-container {
+  display: flex;
+  gap: 5px; /* Khoảng cách giữa ảnh hiện tại và ảnh mới */
+  justify-content: center;
+  margin-top: 2px; /* Đẩy ảnh xuống dưới */
+}
+
+.image-field {
+  text-align: center;
+}
+.image-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  margin-top: -80px; /* Dịch ảnh lên gần dòng trên hơn */
+  margin-left: 160px; /* Dịch ảnh sang phải một chút */
+}
+
+.small-employee-image {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.image-preview {
+  display: block;
+  max-width: 120px;
+  max-height: 120px;
+  border-radius: 8px;
+  margin-top: -60px; /* Đưa ảnh gần dòng trên hơn */
+  margin-left: 20px; /* Lệch nhẹ sang phải */
+}
+
+
+.filter-container {
+  position: fixed;
+  top: 60px; /* Dịch xuống dưới */
+  right: 20px; /* Đưa sang phải */
+  padding: 10px;
+}
+
+.filter-container label {
+  margin-right: 5px;
+  color: #303a38; /* Đổi màu chữ */
+  font-weight: bold;
+}
+
+.filter-container select {
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.input-field-search{
+  margin-left: 480px;
+  position: relative;
+  top: 100px;
+}
+
+.lable-search{
+  color:  #303a38;
+  margin-right: 10px;
+  position: relative;
+  top: 5px;
+  font-weight: bold;
+}

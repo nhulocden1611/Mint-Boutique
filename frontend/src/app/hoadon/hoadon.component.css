@@ -1,0 +1,580 @@
+/* css nút xem chi tiết */
+.xem-chi-tiet {
+  background-color: #303a38;
+  /* Màu xanh đậm */
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: white;
+}
+
+/* Css hoá bảng hoá đơn offline */
+.table-don-off {
+  margin-top: -20px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-don-off table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-don-off thead tr {
+  background-color: #303a38;
+  color: white;
+  text-align: left;
+  font-size: 12px;
+}
+
+.table-don-off th,
+.table-don-off td {
+  font-size: 12px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  /* Căn giữa nội dung */
+  vertical-align: middle;
+  /* Căn giữa theo chiều dọc */
+}
+
+.table-don-off tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+/* css lọc và tìm kiếm*/
+.input-row {
+  margin-top: -20px;
+  display: flex;
+  /* Sử dụng flexbox để sắp xếp các trường trên một hàng */
+  justify-content: space-between;
+  /* Phân bổ khoảng cách đều giữa các trường */
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 10px 10px 10px 10px;
+  color: #303a38;
+}
+
+.input {
+  height: 30px;
+  /* Giảm chiều cao */
+  width: 100%;
+  /* Giảm chiều rộng nếu cần */
+  max-width: 250px;
+  /* Giảm chiều rộng tối đa nếu cần */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #303a38;
+  outline: none;
+  margin-bottom: 30px;
+  /* Giảm khoảng cách dưới */
+  color: #303a38;
+}
+
+/* phân trang */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  padding: 10px 70px;
+}
+
+.pagination button {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pagination button:hover {
+  background-color: #303a38;
+}
+
+.pagination button:disabled {
+  background-color: #393a3b;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 16px;
+  color: #303a38;
+}
+
+.form-date {
+  padding-top: -40px;
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+  width: fit-content;
+}
+
+.label-date {
+  margin-bottom: -4px;
+  /* Giảm khoảng cách giữa label và input */
+}
+
+.btn-doi-trang-thai {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 58%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+}
+
+.modal-content {
+  border-radius: 0;
+  width: 900px;
+  max-height: 100vh;
+  overflow-y: auto;
+  position: relative;
+  background-color: white;
+  border: none;
+  /* Loại bỏ viền */
+  box-shadow: none;
+  /* Loại bỏ hiệu ứng đổ bóng */
+  outline: none;
+  /* Loại bỏ đường viền khi focus */
+}
+
+.invoice-container {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.invoice-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+}
+
+
+.invoice-header h3 {
+  color: #303a38;
+  font-weight: bold;
+}
+
+.invoice-code {
+  font-weight: bold;
+  color: #303a38;
+}
+
+.section {
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section h3 {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #303a38;
+  font-size: 1.1em;
+}
+
+.section p {
+  margin: 4px 0;
+  color: #303a38;
+}
+
+/* Chi tiết hóa đơn - Hiển thị ảnh và thông tin cùng hàng */
+.invoice-details-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+}
+
+/* Xóa dấu gạch ngăn cho phần tử cuối cùng */
+.invoice-details-item:last-child {
+  border-bottom: none;
+}
+
+/* Định dạng cho ảnh */
+.invoice-details-item img {
+  width: 130px;
+  /* Giảm kích thước ảnh */
+  height: 130px;
+  /* Giảm chiều cao ảnh */
+  object-fit: cover;
+  /* Đảm bảo ảnh không bị méo */
+  margin-right: 20px;
+  /* Khoảng cách giữa ảnh và thông tin */
+}
+
+/* Thông tin sản phẩm - Nằm bên phải ảnh */
+.invoice-details-info {
+  flex: 1;
+  /* Chiếm hết không gian còn lại */
+  padding-left: 10px;
+}
+
+/* Định dạng tiêu đề sản phẩm */
+.invoice-details-info p {
+  margin: 4px 0;
+  /* Khoảng cách giữa các đoạn văn */
+  color: #303a38;
+  /* Màu chữ */
+}
+
+/* Đảm bảo giá trị hiển thị đẹp và rõ ràng */
+.invoice-details-info p strong {
+  font-weight: bold;
+  color: #303a38;
+}
+
+/* Thêm hiệu ứng hover để nổi bật mục */
+.invoice-details-item:hover {
+  border-radius: 8px;
+  /* Bo góc cho các mục chi tiết */
+}
+
+.close {
+  padding-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.button-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button.btn-danger {
+  background-color: #303a38;
+  color: white;
+  border-radius: 30px;
+  border: none;
+}
+
+button.btn-primary {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  border-radius: 30px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.cancelHoaDon {
+  background-color: #f8d7da;
+  /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
+  border: 1px solid #f5c6cb;
+  /* Viền màu đỏ nhạt */
+  border-radius: 5px;
+  /* Bo góc */
+  padding: 15px;
+  /* Khoảng cách giữa nội dung và viền */
+  margin-top: 20px;
+  /* Khoảng cách với các phần khác */
+  text-align: left;
+  /* Căn giữa nội dung */
+  font-size: 20px;
+  /* Kích thước chữ */
+}
+
+.cancelHoaDon p {
+  font-weight: bold;
+  /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
+  color: red;
+  /* Màu chữ đỏ đậm để nổi bật */
+}
+
+.cancelHoaDon small {
+  display: block;
+  margin-top: 10px;
+  /* Khoảng cách với phần nội dung chính */
+  font-style: italic;
+  /* Làm nghiêng ngày hoàn thành */
+  color: #6c757d;
+  /* Màu xám nhạt cho ngày hoàn thành */
+}
+
+
+.cancelHoaDon {
+  background-color: #f8d7da;
+  /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
+  border: 1px solid #f5c6cb;
+  /* Viền màu đỏ nhạt */
+  border-radius: 5px;
+  /* Bo góc */
+  padding: 15px;
+  /* Khoảng cách giữa nội dung và viền */
+  margin-top: 20px;
+  /* Khoảng cách với các phần khác */
+  text-align: left;
+  /* Căn giữa nội dung */
+  font-size: 20px;
+  /* Kích thước chữ */
+}
+
+.cancelHoaDon p {
+  font-weight: bold;
+  /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
+  color: red;
+  /* Màu chữ đỏ đậm để nổi bật */
+}
+
+.cancelHoaDon small {
+  display: block;
+  margin-top: 10px;
+  /* Khoảng cách với phần nội dung chính */
+  font-style: italic;
+  /* Làm nghiêng ngày hoàn thành */
+  color: #6c757d;
+  /* Màu xám nhạt cho ngày hoàn thành */
+}
+
+.cancelHoaDon {
+  background-color: #f8d7da;
+  /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
+  border: 1px solid #f5c6cb;
+  /* Viền màu đỏ nhạt */
+  border-radius: 5px;
+  /* Bo góc */
+  padding: 15px;
+  /* Khoảng cách giữa nội dung và viền */
+  margin-top: 20px;
+  /* Khoảng cách với các phần khác */
+  text-align: left;
+  /* Căn giữa nội dung */
+  font-size: 20px;
+  /* Kích thước chữ */
+}
+
+.cancelHoaDon p {
+  font-weight: bold;
+  /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
+  color: red;
+  /* Màu chữ đỏ đậm để nổi bật */
+}
+
+.cancelHoaDon small {
+  display: block;
+  margin-top: 10px;
+  /* Khoảng cách với phần nội dung chính */
+  font-style: italic;
+  /* Làm nghiêng ngày hoàn thành */
+  color: #6c757d;
+  /* Màu xám nhạt cho ngày hoàn thành */
+}
+
+.modal-overlay-huy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Nền tối mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* Đảm bảo nằm trên tất cả */
+}
+
+.modal-huy {
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-huy h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.modal-huy textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  gap: 10px;
+}
+
+.modal-buttons .btn {
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.modal-buttons .btn-secondary {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.modal-buttons .btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+}
+
+/* Hiệu ứng fade */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-select-container {
+  position: relative;
+  width: 250px;
+}
+
+.status-select {
+  height: 30px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #303a38;
+  outline: none;
+  margin-bottom: 30px;
+  color: #303a38;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+.status-select:hover {
+  border-bottom: 1px solid #303a38;
+}
+
+.selected-status {
+  color: #303a38;
+  font-size: 14px;
+}
+
+.status-dropdown {
+  position: absolute;
+  top: 29px;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 5px 0;
+}
+
+.status-option {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #303a38;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.status-option:hover {
+  background-color: #f0f7ff;
+  color: #303a38;
+}
+
+.status-option.selected {
+  background-color: #e9ecef;
+  color: #303a38;
+  font-weight: 500;
+}
+
+/* Custom scrollbar cho dropdown */
+.status-dropdown::-webkit-scrollbar {
+  width: 3px;
+}
+
+.status-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.status-dropdown::-webkit-scrollbar-thumb {
+  background: #303a38;
+  border-radius: 3px;
+}
+
+.status-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #303a38;
+}

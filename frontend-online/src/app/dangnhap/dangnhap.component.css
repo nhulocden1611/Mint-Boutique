@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.back-ground {
+    background: url('https://i.postimg.cc/JzJtW1m8/image.png') no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Làm mờ background */
+.back-ground::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0.5, 0.5, 0.5); /* Điều chỉnh độ mờ */
+    backdrop-filter: blur(5px);
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container Styling */
+.login-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color:white; /* Làm trong suốt nhẹ */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    width: 400px;
+    padding: 20px;
+}
+
+/* Image Container Styling */
+.image-container img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Title Styling */
+h2 {
+    
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #303a38;
+}
+
+/* Input Styling */
+.textbox {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.textbox input {
+    width: 100%;
+    padding: 10px;
+    border: none; /* Xóa viền mặc định */
+    border-bottom: 1px solid #ddd; /* Chỉ hiển thị gạch chân */
+    border-radius: 0; /* Xóa bo góc */
+    font-size: 16px;
+    background: transparent; /* Để nền trong suốt */
+    outline: none; /* Xóa viền xanh khi focus */
+    transition: border-color 0.3s ease;
+}
+
+/* Đổi màu khi nhập vào */
+.textbox input:focus {
+    border-bottom: 1px solid #333636; /* Đổi màu gạch chân khi focus */
+}
+
+
+/* Remember Checkbox Styling */
+.remember-container {
+    padding-left: 5px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Button Styling */
+.button-container {
+    padding-top: 25px;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    background-color: #303a38;
+    color: white;
+    padding: 10px 137px;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: rgb(44, 45, 46);
+}
+
+/* Signup Link Styling */
+.signup {
+    text-align: center;
+    font-size: 14px;
+    padding-top: 10px;
+}
+
+.signup a {
+    color: #303a38;
+    text-decoration: none;
+}
+
+.signup a:hover {
+    text-decoration: underline;
+    color: #D32F2F;
+}
+
+.forgot-password {
+    color: #294764;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+    color: #D32F2F;
+}
+.tooltip-error {
+    color: red;
+}

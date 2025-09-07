@@ -1,0 +1,605 @@
+/* Container styling */
+.filter-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Căn về bên trái */
+  margin-top: -20px;
+  position: relative;
+}
+
+/* Văn bản "Tìm kiếm sản phẩm" */
+.filter {
+  font-size: 14px;
+  color: #303a38;
+  font-weight: bold;
+  margin: 0;
+}
+
+.search-input {
+  border: none; /* Bỏ viền */
+  border-bottom: 0.5px solid #303a38; /* Chỉ có gạch dưới */
+  border-radius: 0; /* Không bo góc */
+  padding: 5px 0; /* Căn chỉnh padding */
+  font-size: 14px;
+  color: #303a38; /* Màu chữ */
+  outline: none; /* Khi click vào không có viền xanh */
+  background: transparent; /* Nền trong suốt */
+  width: 19%; /* Chiều rộng tự động theo form */
+  margin-left: 870px;
+  margin-top: -20px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303a38;
+}
+
+.title1 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303a38;
+
+}
+.button-row {
+  margin-left: -3px; /* Đồng nhất khoảng cách với bảng */
+}
+
+/* Tạo màu nền xen kẽ giống bảng sản phẩm chi tiết */
+.product-table tr:nth-child(even) {
+  background-color: #f9f9f9; /* Màu xám nhạt */
+}
+
+.product-table tr:nth-child(odd) {
+  background-color: white; /* Màu trắng */
+}
+
+.button.btn-primary {
+  margin-bottom: 10px; /* Giảm khoảng cách dưới của nút */
+}
+.table-container {
+  margin-top: 7px; /* Đẩy cả bảng và nút lên trên */
+  width: 99%;
+  padding: 0px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.btn-primary:hover {
+  background-color: #303a38;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollable table container */
+.table-scrollable {
+  max-height: 420px; /* Đặt chiều cao cố định */
+  overflow-y: auto; /* Cho phép cuộn dọc */
+  border-radius: 6px;
+}
+
+/* Table styling */
+.product-table {
+  width: 100%;
+  border: 0.5px solid #babfc3; /* Viền ngoài bảng */
+}
+
+.product-table th, .product-table td {
+  padding: 12px 15px;
+  font-size: 10px;
+  text-align: center; /* Căn giữa nội dung trong ô */
+  border: 0.5px solid #cfd0d1; /* Viền giữa các ô */
+}
+
+.product-table td {
+  padding: 5px 15px; /* Giảm padding cho các ô dữ liệu */
+  line-height: 1; /* Giảm chiều cao dòng để hàng nhỏ hơn */
+}
+
+.product-table th {
+  background-color: #303a38;
+  color: white;
+}
+
+.product-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.product-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.product-table th {
+  position: sticky; /* Cố định header */
+  top: 0; /* Đẩy header lên trên cùng */
+  z-index: 1; /* Đảm bảo header nằm trên nội dung */
+}
+
+/* Thêm khoảng cách giữa hai bảng */
+.table-container.pt-5 {
+  margin-top: -20px; /* Khoảng cách giữa bảng đầu và bảng thứ hai */
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 10px 10px 10px 10px;
+  color: #303a38;
+}
+
+.input {
+  height: 30px; /* Giảm chiều cao */
+  width: 75%; /* Giảm chiều rộng nếu cần */
+  max-width: 250px; /* Giảm chiều rộng tối đa nếu cần */
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  outline: none;
+  margin-bottom: 80px; /* Giảm khoảng cách dưới */
+  color: #294764;
+}
+
+.input-field .input:focus, .input-field .input:valid {
+  border-bottom: 1px solid #303a38;
+}
+
+/* Định dạng riêng cho ng-select (Size và Màu sắc) */
+.input-field ng-select {
+  position: relative;
+}
+
+.input-field ng-select + label {
+  position: absolute;
+  top: -10px; /* Đẩy label lên trên */
+  left: 0;
+  font-size: 12px;
+  color: #303a38;
+}
+
+/* Button styling */
+.btn-primary {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px; /* Thay đổi kích thước phông chữ cho nút */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+  margin-top: 20px;
+}
+.bordered-container {
+  height: 130px;
+  width: 97%;
+  /* border: 1px solid rgba(41, 71, 100, 0.5); Giảm độ dày và làm mờ màu viền */
+  padding: 20px; /* Khoảng cách giữa viền và nội dung */
+  border-radius: 8px; /* Bo tròn góc */
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+form {
+  flex: 1; /* Chia đều không gian cho các form */
+  margin-right: 10px; /* Khoảng cách giữa các form */
+}
+
+form:last-child {
+  margin-right: 0; /* Bỏ margin phải cho form cuối cùng */
+}
+#trangThai{
+  width: 140px;
+}
+
+#trangThai1{
+  width: 247px;
+}
+.input-row {
+  display: flex; /* Sử dụng flexbox để sắp xếp các trường trên một hàng */
+  justify-content: space-between; /* Phân bổ khoảng cách đều giữa các trường */
+  margin: 10px 0;/* Khoảng cách giữa các hàng */
+}
+
+.input-field .input[readonly] + label {
+  top: -10px;  /* Đưa label lên trên */
+}
+
+
+/* Label căn trái */
+.input-field label {
+  position: absolute;
+  left: 0; /* Đặt label ở bên trái */
+  transform: translateY(-50%); /* Căn giữa theo chiều dọc */
+  color: #303a38;
+  pointer-events: none; /* Đảm bảo label không ảnh hưởng đến tương tác */
+  transition: all 0.3s ease; 
+  top: -10px;
+  /* Hiệu ứng chuyển đổi */
+}
+
+.input-field .input:focus + label,
+.input-field .input:valid + label {
+  top: -10px; /* Di chuyển label lên trên khi input được focus */
+  font-size: 14px; /* Thu nhỏ label */
+  color: #303a38; /* Đổi màu khi focus */
+}
+
+/* Định dạng chung cho modal */
+.modal-box {
+  position: relative; /* Để định vị nút Close */
+}
+
+.input-field {
+  flex: 1; /* Mỗi trường sẽ có cùng một độ rộng */
+  margin-right: 10px; /* Khoảng cách bên phải giữa các trường */
+  font-size: 14px;
+  position: relative;
+}
+
+.input-field:last-child {
+  margin-right: 0; /* Bỏ margin phải cho trường cuối cùng */
+}
+
+.button {
+  display: inline-block; /* Đảm bảo các nút hiển thị inline */
+  padding: 10px 15px; /* Thêm khoảng cách cho nút */
+  text-decoration: none; /* Bỏ gạch chân cho liên kết */
+  border-radius: 4px; /* Bo góc nút */
+  color: white; /* Màu chữ trắng */
+  font-size: 10px; /* Kích thước phông chữ */
+  transition: background-color 0.3s ease; /* Hiệu ứng chuyển màu nền */
+  margin: 5px;
+}
+
+.btn-primary {
+  background-color: #303a38; /* Màu xanh cho nút thêm */
+}
+
+.btn-danger {
+  background-color: #303a38; /* Màu vàng cho nút sửa */
+}
+.btn-danger:hover {
+  background-color: #303a38; /* Hiệu ứng hover cho nút sửa */
+}
+
+.btn-primary:hover {
+  background-color: #303a38; /* Hiệu ứng hover cho nút chi tiết */
+}
+
+/* modal*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* Đảm bảo overlay phủ toàn màn hình */
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Tăng độ mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px; /* Tăng padding */
+  border-radius: 10px;
+  width: 700px; /* Tăng độ rộng */
+  height: 550px; /* Tăng chiều cao */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Tăng độ bóng */
+  overflow-y: auto; /* Thêm cuộn dọc nếu nội dung quá dài */
+}
+
+.modal-box .btn-primary {
+  padding: 10px 15px; /* Giảm padding */
+  font-size: 10px; /* Giảm kích thước chữ */
+  margin-top: -70px; /* Dịch nút lên trên thêm */
+  position: relative; /* Giữ nguyên vị trí so với modal */
+}
+
+.modal-box button {
+  padding: 15px 30px; /* Tăng kích thước nút */
+  border: none;
+  background-color: #303a38;
+  color: white;
+  border-radius: 5px;
+  font-size: 16px; /* Tăng kích thước chữ */
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Thêm hiệu ứng hover */
+}
+
+/* Nút Close */
+.modal-box .close-btn {
+  position: absolute;
+  top: 5px; /* Căn chỉnh nút ở góc trên */
+  right: 10px; /* Căn chỉnh nút ở góc phải */
+  background: none;
+  border: none;
+  padding: 10px; /* Thêm padding để nút lớn hơn */
+  font-size: 20px; /* Kích thước chữ */
+  color: #294764;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+
+/* sản phẩm chi tiết */
+.modal-full {
+  width: 80%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  top: 0;
+  right: 35px;
+  position: fixed;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+/* Căn lề trái cho chữ tiêu đề và tìm kiếm */
+.modal-box .title,
+.modal-box .filter {
+  text-align: left; /* Căn lề trái */
+}
+.modal-box .button-row button {
+  font-size: 10px; /* Kích thước chữ vừa phải */
+}
+
+/* Dịch button xuống */
+.modal-box .button-row {
+  margin-top: 15px; /* Điều chỉnh khoảng cách phía trên nút */
+}
+
+/* Dịch bảng xuống */
+.modal-box .table-container {
+  margin-top: 30px; /* Điều chỉnh khoảng cách phía trên bảng */
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.pagination button {
+  padding: 7px 7px; /* Tăng kích thước nút */
+  font-size: 12px; /* Tăng cỡ chữ */
+  min-width: 40px; /* Đảm bảo nút có kích thước tối thiểu */
+  border: none;
+  background-color: #303a38;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #303a38; /* Màu đỏ */
+  font-size: 12px; /* Điều chỉnh kích thước chữ */
+}
+.radio-group {
+  position: absolute;
+  flex-wrap: wrap; /* Cho phép xuống hàng nếu không đủ chỗ */
+  gap: 30px; /* Tăng khoảng cách giữa các radio */
+  top: 40%; /* Kéo lên trên */
+  right: 150px; /* Dịch sang trái một chút */
+  transform: translateY(-65%); /* Giữ nó căn giữa tốt hơn */
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.radio-group label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #303a38;
+}
+
+.radio-group input {
+  margin-right: 5px;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px; /* Khoảng cách giữa input và thông báo lỗi */
+  position: absolute; /* Đặt vị trí tuyệt đối */
+  top: 55px;
+  left: 0; /* Đặt thông báo lỗi ở bên trái */
+  display: none; /* Ẩn thông báo lỗi khi không có lỗi */
+}
+
+.input-field.error .error-message:nth-child(1) {
+  top: 55px; /* Lỗi đầu tiên */
+}
+
+.input-field.error .error-message:nth-child(2) {
+  top: 75px; /* Lỗi thứ hai, tạo khoảng cách để không đè nhau */
+}
+
+/* Hiển thị thông báo lỗi khi có lỗi */
+.input-field.error .error-message {
+  display: block; /* Hiển thị thông báo lỗi khi có class 'error' */
+}
+
+.image-list {
+  max-height: 150px; /* Giữ chiều cao cố định */
+  overflow-y: auto; /* Cho phép cuộn dọc nếu ảnh quá nhiều */
+}
+
+.image-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.image-item {
+  position: relative;
+  display: inline-block;
+}
+
+.image-preview {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin: 5px;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: none; /* Xóa nền */
+  color: #303a38; /* Màu chữ đỏ */
+  border: none; /* Xóa viền */
+  font-size: 20px; /* Kích thước dấu 'X' */
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: #10202e; /* Màu đậm hơn khi hover */
+}
+
+
+/* Cập nhật modal để có vị trí tương đối */
+.modal-boxanh {
+  position: relative; /* Đảm bảo phần tử con có thể căn theo */
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 700px;
+  height: 550px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+
+.close-btn1 {
+  position: absolute;
+  top: 10px; /* Cách mép trên */
+  right: 15px; /* Cách mép phải */
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #303a38;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 10; /* Đảm bảo hiển thị trên cùng */
+  transition: color 0.3s ease;
+}
+
+.close-btn1:hover {
+  color: #10202e;
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-start; /* Căn trái */
+  padding-top: 10px; /* Tạo khoảng cách với nội dung trên */
+}
+
+.upload-section input[type="file"] {
+  color: #303a38;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: white;
+}
+
+.upload-section input[type="file"]::-webkit-file-upload-button {
+  background-color: #303a38;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.upload-section input[type="file"]::-webkit-file-upload-button:hover {
+  background-color: #1f3b5c;
+}
+.table-thuoctinh {
+  max-height: 180px; /* giới hạn chiều cao khoảng 4 dòng (tùy độ cao dòng) */
+  overflow-y: auto; /* cuộn khi vượt quá */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.table-thuoctinh table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-thuoctinh th {
+  background-color: #303a38;
+  color: white;
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-thuoctinh td {
+  color: #303a38;
+  padding: 10px;
+}
+
+.table-thuoctinh th,
+.table-thuoctinh td {
+  border: 1px solid #ccc;
+  text-align: left;
+  font-size: 11px;
+  text-align: center;
+}
+
+.btn-hoatdong {
+  background-color: #303a38;
+  color: white;
+  font-size: 11px !important;
+  font-weight: normal !important;
+  padding: 5px 10px  !important;
+  border-radius: 3px;
+}
+
+.btn-khonghoatdong {
+  background-color: gray !important;
+  color: white;
+  font-size: 11px !important;
+  font-weight: normal !important;
+  padding: 5px 10px  !important;
+  border-radius: 3px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

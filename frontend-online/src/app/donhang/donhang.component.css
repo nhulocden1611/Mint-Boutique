@@ -1,0 +1,194 @@
+/* Khung hóa đơn */
+.invoice-container {
+  background: #1e272e;
+  color: #f1f2f6;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 950px;
+  margin: auto;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.6);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed #57606f;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+.invoice-header h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.invoice-code {
+  font-size: 15px;
+  color: #ced6e0;
+}
+
+/* Cancel message */
+.cancelHoaDon {
+  background: #ff6b6b;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+/* Status tracker */
+.status-tracker {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  position: relative;
+}
+.status-step {
+  text-align: center;
+  flex: 1;
+}
+.status-step .status-icon {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+.status-step.active p,
+.status-step.active .status-icon {
+  color: #1dd1a1;
+  font-weight: bold;
+}
+.status-line {
+  flex: 1;
+  border-top: 2px dashed #57606f;
+  margin-top: 20px;
+}
+.status-line.active {
+  border-color: #1dd1a1;
+}
+
+/* Section */
+.section {
+  background: #2f3542;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+.section h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  border-left: 5px solid #70a1ff;
+  padding-left: 10px;
+}
+
+/* Chi tiết sản phẩm */
+.invoice-details-item {
+  display: flex;
+  gap: 15px;
+  border-bottom: 1px dashed #57606f;
+  padding: 12px 0;
+}
+.invoice-details-item img {
+  width: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.invoice-details-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* Button group */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-primary {
+  background: #70a1ff;
+  border: none;
+  color: white;
+}
+.btn-primary:hover { background: #1e90ff; }
+.btn-danger {
+  background: #ff4757;
+  border: none;
+  color: white;
+}
+.btn-danger:hover { background: #e84118; }
+.btn-secondary {
+  background: #747d8c;
+  border: none;
+  color: white;
+}
+.btn-secondary:hover { background: #57606f; }
+
+/* Overlay modal */
+.modal-overlay-huy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Form hủy */
+.modal-huy {
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 480px;
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  animation: slideDown 0.4s ease;
+}
+.modal-huy h4 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-huy textarea {
+  width: 100%;
+  min-height: 100px;
+  border-radius: 12px;
+  border: none;
+  padding: 12px;
+  resize: none;
+  font-size: 15px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+.modal-huy textarea:focus {
+  outline: none;
+  border: 1px solid #00cec9;
+  box-shadow: 0 0 8px rgba(0,206,201,0.7);
+}
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Animation */
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

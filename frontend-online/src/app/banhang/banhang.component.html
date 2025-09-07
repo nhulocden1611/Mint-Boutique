@@ -1,0 +1,106 @@
+<app-header></app-header> 
+<div class="imgbr">
+  <img src="https://i.postimg.cc/JzJtW1m8/image.png" alt="">
+</div>
+
+ <div class="text" #searchResultsContainer>
+  <h1>Enjoy Your Youth!</h1>
+    <p>Không chỉ là thời trang, Minit Boutique còn là “phòng thí nghiệm” của tuổi trẻ - nơi nghiên cứu và <br> cho ra đời nguồn năng lượng mang tên “Youth”. Chúng mình luôn muốn tạo nên những trải <br> nghiệm vui vẻ, năng động và trẻ trung.</p>
+ </div>
+
+
+ 
+ <div class="container">
+  <div class="input-group">
+    <div class="input-form">
+      <label for="brand">Tìm thương hiệu</label>
+      <select id="brand" (change)="locSanPham(brand.value, minPrice.value, maxPrice.value)" #brand>
+        <option value="">-- Tất cả thương hiệu --</option>
+        <option *ngFor="let thuongHieu of thuongHieuList" [value]="thuongHieu.ten">
+          {{ thuongHieu.ten }}
+        </option>
+      </select>
+    </div>
+
+    <div class="input-form">
+      <label for="price">Tìm khoảng giá</label>
+      <div class="price-range">
+        <input type="text" placeholder="Từ giá" #minPrice (keyup)="locSanPham(brand.value, minPrice.value, maxPrice.value)">
+        <input type="text" placeholder="Đến giá" #maxPrice (keyup)="locSanPham(brand.value, minPrice.value, maxPrice.value)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Danh sách sản phẩm -->
+<div id="product-list">
+  <div class="scroll-container">
+    <div class="container">
+      <div class="row" *ngIf="sanPhamOnlines.length > 0">
+        <div class="col-md-2_4 mb-4" *ngFor="let sanPham of sanPhamOnlines">
+          <div class="card">
+            <img [src]="'http://localhost:8080' + sanPham.anhUrl" class="card-img-top" alt="Sản phẩm">
+            <div class="card-body">
+              <h5 class="card-title">{{ sanPham.ten }}</h5>
+              <p class="card-text"><strong>Giá:</strong> {{ sanPham.gia }} VND</p>
+              <button class="btn" [routerLink]="['/sanpham', sanPham.id]">
+                Xem chi tiết
+              </button>                                  
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4" *ngIf="sanPhamOnlines.length === 0">
+        <p class="text-danger">Không tìm thấy sản phẩm nào.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 0"><<</button>
+  <span>Xem thêm</span>
+  <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">>></button>
+</div>
+<hr>
+
+ <div class="lien-he">
+  <div class="flex">
+    <div class="left">
+      <div class="logo-lh">
+        <img src="https://i.postimg.cc/K86dGLKV/17-35-47-6-thg-9-2025.png" alt="Logo">
+      </div>
+     
+       
+      <img src="https://webmedia.com.vn/images/2021/09/logo-da-thong-bao-bo-cong-thuong-mau-xanh.png" alt="">
+    </div>
+  </div>
+
+  <div class="flex">
+    <div class="center" >
+      <h6>Thank you for your attention to Mint boutique, please subscribe to follow our offers every day!</h6>  
+       <h6>Xin cảm ơn bạn đã chú ý đến Mint Boutique, vui lòng đăng ký để theo dõi các ưu đãi của chúng tôi mỗi ngày!</h6>
+
+      <div class="img-network">
+        <img src="https://cdn.pixabay.com/photo/2021/06/15/12/51/facebook-6338509_1280.png" alt="">
+        <img src="https://img.freepik.com/free-vector/instagram-logo_1199-122.jpg?semt=ais_hybrid" alt="">
+        <img src="https://yt3.googleusercontent.com/n2F5svHzfGDDEIRWDKt6WF_jeJqwzba7NTKx5lbVzNVa9lKnK5iVT1pH824C-g76IRzWR1_hjA=s900-c-k-c0x00ffffff-no-rj" alt="">
+        <img src="https://cdn.tgdd.vn/2020/03/GameApp/unnamed-200x200-3.png" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="flex">
+    <div class="right">
+      <h2>Chính Sách</h2>
+      <p>Chính sách mua hàng</p>
+      <p>Chính sách bảo mật</p>
+      <p>Phương thức thanh toán</p>
+      <p>Chính sách giao nhận, <br>
+      vận chuyển kiểm hàng</p>
+      <p>Chính sách đổi trả</p>
+    </div>
+  </div>
+ </div>
+
+ 

@@ -1,0 +1,104 @@
+<mat-sidenav-container class="example-container">
+  <mat-sidenav #sidenav mode="side" opened>
+    <div class="sidebar-header">
+      <img src="assets/taoanhdep_lam_net_anh_7724.jpeg" alt="Logo Cửa Hàng" class="logo">
+
+    </div>
+    <nav>
+      <a mat-button routerLink="/layout/banhang" routerLinkActive="active-link">
+        <i class="bi bi-cart-check-fill"></i>
+        Bán Hàng
+      </a>
+      <a mat-button routerLink="/layout/hoadon" routerLinkActive="active-link">
+        <i class="bi bi-receipt-cutoff"></i>
+        Hoá Đơn
+      </a>
+      <a mat-button routerLink="/layout/donhang" routerLinkActive="active-link">
+        <i class="bi bi-basket-fill"></i>
+        Đơn Hàng
+      </a>
+      <a mat-button routerLink="/layout/sanpham" routerLinkActive="active-link">
+        <i class="bi bi-box"></i>
+        Sản Phẩm
+      </a>
+      <a mat-button routerLink="/layout/voucher" routerLinkActive="active-link">
+        <i class="bi bi-gift"></i>
+        Voucher
+      </a>
+      <a mat-button routerLink="/layout/khuyenmai" routerLinkActive="active-link">
+        <i class="bi bi-tag"></i>
+        Khuyến Mãi
+      </a>
+      <a mat-button routerLink="/layout/khachhang" routerLinkActive="active-link">
+        <i class="bi bi-person"></i>
+        Khách Hàng
+      </a>
+      <a mat-button (click)="accessNhanVien()">
+        <i class="bi bi-person"></i>
+        Nhân Viên
+      </a>
+      <a mat-button (click)="accessThongKe()">
+        <i class="bi bi-bar-chart"></i>
+        Thống Kê
+      </a>
+      <a mat-button (click)="confirmLogout()">
+        <i class="bi bi-box-arrow-right"></i>
+        Đăng Xuất
+      </a>
+    </nav>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+    <div *ngIf="confirmLogoutDialog" class="modal-overlay-confirm">
+      <div class="modal-content-confirm">
+        <div class="modal-header-confirm">
+          <h3>Cảnh báo đăng xuất</h3>
+        </div>
+        <p>Bạn có {{ soHoaDonChuaThanhToan }} hoá đơn chưa thanh toán. Bạn có muốn bàn giao cho nhân viên khác không ?</p>
+        <div class="modal-footer">
+          <button mat-button style=" background-color:#e3f2fd; color:#1976d2;" color="primary" (click)="onBanGiao()">Bàn giao</button>
+          <button mat-button style=" background-color:#e3f2fd; color:#1976d2;" color="warn" (click)="onHuyHoaDon()">Đăng xuất</button>
+          <button mat-button style=" background-color:#e3f2fd; color:#1976d2;" (click)="onCloseConfirmLogout()">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Danh sách Nhân Viên</h2>
+        </div>
+
+        <div class="table-container">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Mã nhân viên</th>
+                <th>Tên nhân viên</th>
+                <th>Hoạt động</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let nhanvien of nhanViens" [class.selected]="nhanvien.id === selectedNhanVienId">
+                <td>{{ nhanvien.ma }}</td>
+                <td>{{ nhanvien.ten }}</td>
+                <td>
+                  <button (click)="onSelectNhanVien(nhanvien.id)" class="button btn-primary">Chọn</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-footer">
+          <button mat-button (click)="xacNhanBanGiaoVaDangXuat()" style="color:white;" class="btn-logout">Đăng
+            xuất</button>
+          <button mat-button (click)="closeModal()" style="color:white;" class="btn-close">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

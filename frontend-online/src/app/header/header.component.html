@@ -1,0 +1,82 @@
+<div class="header">
+  <div class="logo">
+    <img (click)="scrollToProducts()"
+      src="https://i.postimg.cc/K86dGLKV/17-35-47-6-thg-9-2025.png"
+      alt="Logo">
+  </div>
+  <nav class="nav-icons">
+    <div class="search-modal">
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Nhập tên sản phẩm..." (keyup.enter)="searchSanPham(0)"
+        (input)="searchSanPham(0)">
+      <button (click)="searchSanPham(0)">
+        <i class="bi bi-search"></i> <!-- Icon tìm kiếm -->
+      </button>
+    </div>
+    <a href="#" (click)="viewInvoiceHistory($event)" class="notification-icon" title="Đơn hàng của tôi">
+      <i class="bi bi-hourglass-split"></i>
+      <span *ngIf="newOrderCount > 0" class="notification-badge">{{ newOrderCount }}</span>
+    </a>
+
+    <a href="#" (click)="cardModal($event)" class="cart-icon" title="Giỏ hàng của tôi">
+      <i class="bi bi-cart4"></i>
+      <span *ngIf="gioHang.length > 0" class="cart-count">{{ gioHang.length }}</span>
+    </a>
+    <div class="profile-icon-container">
+      <a class="profile-icon">
+        <i (click)="dangnhap()" class="bi bi-person-circle"></i>
+        <span class="user-name">{{ khachhang.ten }}</span>
+      </a>
+      <div *ngIf="luachon" class="profile-dropdown">
+        <a class="profile-option" (click)="hoso()">Hồ sơ</a>
+        <a href="dang-xuat" class="profile-option" (click)="xoacookie()">Đăng xuất</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div class="cart-overlay" [class.show]="modalCard" (click)="cardModal($event)"></div>
+<div class="cart-modal" [class.show]="modalCard">
+  <div class="cart-content">
+    <button class="close-btn" (click)="cardModal($event)">x</button>
+    <h2>Giỏ hàng</h2>
+
+    <div *ngIf="gioHang.length > 0; else emptyCart">
+      <div *ngFor="let item of gioHang" class="cart-item">
+        <!-- Ảnh sản phẩm -->
+        <img [src]="'http://localhost:8080' + item.anhUrl" alt="Ảnh sản phẩm" class="product-img">
+
+        <!-- Thông tin sản phẩm -->
+        <div>
+          <p><strong>{{ item.tenSanPham }}</strong></p>
+          <p>{{ item.mau }} / {{ item.size }}</p>
+          <p>Số lượng</p>
+          <div class="quantity-control">
+            <button class="quantity-btn" (click)="suaSoLuong(item.id, item.soLuong - 1)"
+              [disabled]="item.soLuong <= 1">-</button>
+            <input type="number" [value]="item.soLuong" min="1" (change)="onInputChange($event, item.id)"
+              style="width: 40px; text-align: center;" />
+
+            <button class="quantity-btn" (click)="suaSoLuong(item.id, item.soLuong + 1)">+</button>
+            <button class="delete-btn" (click)="xoaSanPham(item.id)">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </div>
+
+        </div>
+        <!-- Giá sản phẩm -->
+        <p class="price">{{ item.donGia | number }} VND</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <p><strong>Tổng tiền: </strong> <span>{{ getTongTien() | number }} VND</span></p>
+      </div>
+      <div class="payment">
+        <button class="btn-payment" (click)="onThanhToan()" [disabled]="gioHang.length === 0">Thanh toán</button>
+      </div>
+    </div>
+    <ng-template #emptyCart>
+      <p>Giỏ hàng trống</p>
+    </ng-template>
+  </div>
+</div>

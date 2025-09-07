@@ -1,0 +1,223 @@
+<!-- Hiển thị địa chỉ đã chọn -->
+<div *ngIf="diaChiList.length > 0; else noAddressesOrWarning" class="address-list">
+  <div class="address-item-select" (click)="openModal()">
+    <div class="address-container">
+      <p class="map"><i class="bi bi-geo-alt-fill"> Địa chỉ người nhận</i></p>
+      <div class="customer-info">
+        <p class="customer-name">Tên người nhận: {{ chonDiaChi?.tenNguoiNhan }}</p>
+        <p class="customer-phone"> (+84 | {{ chonDiaChi?.sdtNguoiNhan }} ) </p>
+      </div>
+      <p class="address-text">
+        Địa chỉ: {{ chonDiaChi?.tinhThanhPho }}, {{ chonDiaChi?.quanHuyen }}, {{ chonDiaChi?.phuongXa }},{{
+        chonDiaChi?.diaChiCuThe }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Nếu chưa có địa chỉ -->
+<ng-template #noAddressesOrWarning>
+  <div class="no-address-warning">
+    <div *ngIf="thongBaoTrong">
+      <div class="address-list">
+        <div class="address-item-select">
+          <div class="address-container">
+            <p class="map"><i class="bi bi-geo-alt-fill"> Địa chỉ người nhận</i></p>
+            <p style="color: red;"><i class="bi bi-exclamation-octagon-fill"></i> Địa chỉ trống! Vui lòng thêm địa chỉ
+              để đặt hàng</p>
+            <span> Nhấn vào đây để thêm địa chỉ 👉 <button class="addDiaChi" (click)="openAddAddress()"><i
+                  class="bi bi-file-earmark-plus"></i> Thêm</button></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="!thongBaoTrong">
+    </p>
+  </div>
+</ng-template>
+
+<!-- Modal -->
+<div *ngIf="isModalOpen" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button [class.active]="activeTab === 'select'" (click)="activeTab='select'">Chọn Địa Chỉ</button>
+      <button [class.active]="activeTab === 'add'" (click)="activeTab='add';resetForm()">Thêm Địa Chỉ Mới</button>
+    </div>
+    <div class="modal-body">
+      <!-- Tab Chọn Địa Chỉ -->
+      <div *ngIf="activeTab === 'select'">
+        <div class="address-scroll-wrapper">
+          <ul>
+            <li *ngFor="let diaChi of diaChiList; let i = index" class="address-item"
+              [class.selected]="selectedIndex === i" (click)="selectDiaChi(i)">
+              <div class="address-container">
+                <div class="customer-info">
+                  <p class="customer-name">Tên người nhận: {{ diaChi.tenNguoiNhan}}</p>
+                  <p class="customer-phone">(+84 | {{diaChi.sdtNguoiNhan}})</p>
+                </div>
+                <p>Địa chỉ: {{ diaChi.tinhThanhPho }}, {{ diaChi.quanHuyen }},{{ diaChi.phuongXa }},{{
+                  diaChi.diaChiCuThe }}</p>
+                <div class="btn-container">
+                  <button class="btn-edit" (click)="diaChiDetail(diaChi.id); $event.stopPropagation()"><i
+                      class="bi bi-pencil-square"></i> Sửa</button>
+                  <button class="btn-delete" (click)="deleteDiaChi(diaChi.id,i); $event.stopPropagation()"><i
+                      class="bi bi-trash"></i> Xóa</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab Thêm Địa Chỉ Mới -->
+      <div *ngIf="activeTab === 'add'" class="add-address-form">
+        <input [(ngModel)]="newDiaChi.tenNguoiNhan" placeholder="Tên người nhận" class="form-control">
+        <input [(ngModel)]="newDiaChi.sdtNguoiNhan" placeholder="Số điện thoại người nhận" class="form-control">
+        <select [(ngModel)]="newDiaChi.tinhThanhPho" (change)="onSelectTinhThanh($event)" class="form-control">
+          <option value="" disabled selected>Chọn Tỉnh/Thành Phố</option>
+          <option *ngFor="let tinh of tinhThanhPhoList" [value]="tinh.ProvinceName">{{ tinh.ProvinceName }}</option>
+        </select>
+        <select [(ngModel)]="newDiaChi.quanHuyen" (change)="onSelectQuanHuyen($event)" class="form-control">
+          <option *ngFor="let quan of quanHuyenList" [value]="quan.DistrictName">{{ quan.DistrictName }}</option>
+          <option value="" disabled selected>Chọn Quận/Huyện</option>
+        </select>
+        <select [(ngModel)]="newDiaChi.phuongXa" class="form-control">
+          <option value="" disabled selected>Chọn Phường/Xã</option> <!-- Placeholder -->
+          <option *ngFor="let xa of phuongXaList" [value]="xa.WardName">{{ xa.WardName }}</option>
+        </select>
+        <input [(ngModel)]="newDiaChi.diaChiCuThe" class="form-control" placeholder="Địa chỉ cụ thể">
+        <button class="btn-save" (click)="addDiaChi()">Lưu Địa Chỉ</button>
+      </div>
+    </div>
+
+    <button class="close-btn" (click)="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<!-- Modal Chỉnh sửa Địa Chỉ -->
+<div *ngIf="isEditModalOpen" class="edit-modal-overlay" (click)="$event.stopPropagation()">
+  <div class="edit-modal">
+    <div class="edit-modal-header">
+      <h2>Sửa Địa Chỉ</h2>
+
+    </div>
+
+    <div class="edit-modal-body">
+      <input [(ngModel)]="diaChiEdit.tenNguoiNhan" placeholder="Tên người nhận" class="edit-input">
+      <input [(ngModel)]="diaChiEdit.sdtNguoiNhan" placeholder="Số điện thoại người nhận" class="edit-input">
+
+      <!-- Tỉnh/Thành phố -->
+      <select [(ngModel)]="diaChiEdit.tinhThanhPho" (change)="onSelectTinhThanh($event)" class="edit-input">
+        <option value="" disabled selected>Chọn Tỉnh/Thành Phố</option>
+        <option *ngFor="let tinh of tinhThanhPhoList" [value]="tinh.ProvinceName">{{ tinh.ProvinceName }}</option>
+      </select>
+
+      <!-- Quận/Huyện -->
+      <select [(ngModel)]="diaChiEdit.quanHuyen" (change)="onSelectQuanHuyen($event)" class="edit-input">
+        <option value="" disabled selected>Chọn Quận/Huyện</option>
+        <option *ngFor="let quan of quanHuyenList" [value]="quan.DistrictName">{{ quan.DistrictName }}</option>
+      </select>
+
+      <!-- Phường/Xã -->
+      <select [(ngModel)]="diaChiEdit.phuongXa" class="edit-input">
+        <option value="" disabled selected>Chọn Phường/Xã</option>
+        <option *ngFor="let xa of phuongXaList" [value]="xa.WardName">{{ xa.WardName }}</option>
+      </select>
+
+
+      <input [(ngModel)]="diaChiEdit.diaChiCuThe" class="edit-input" placeholder="Địa chỉ cụ thể">
+      <div class="edit-modal-footer">
+  <button style="background-color: #294764;" class="btn-save-edit" (click)="updateDiaChi()">Lưu Địa Chỉ</button>
+  <button style="background-color: #6c757d;" class="btn-save-edit" (click)="closeEditModal()">Đóng</button>
+</div>
+
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="chiTietGioHang.length > 0; else noItems" class="gio-hang">
+  <div *ngFor="let item of chiTietGioHang" class="gio-hang-item">
+    <div class="item-image">
+      <img [src]="'http://localhost:8080' + item.anhUrl" alt="{{ item.tenSanPham }}" />
+    </div>
+
+    <div class="item-details">
+      <div class="item-header">
+        <div class="item-info">
+          <h3 class="item-title">{{ item.tenSanPham }}</h3>
+          <p>Phân loại hàng: ({{ item.mau }} / {{ item.size }})</p>
+          <p>Đơn giá: {{ item.donGia }} VND (x{{ item.soLuong }})</p>
+          <p>Thành tiền: {{item.donGia*item.soLuong}} VND </p>
+        </div>
+      </div>
+      <div *ngIf="item.khuyenMai" class="discount-info">
+        <p><strong>Giảm giá:</strong> {{ item.giaTriGiam }} ({{ item.hinhThucGiam ? 'Giảm trực tiếp' : 'Giảm phần trăm'
+          }})</p>
+        <p><strong>Giá sau giảm:</strong> {{ item.donGiaSauGiam }} VND</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hiển thị thông báo nếu giỏ hàng trống -->
+<ng-template #noItems>
+</ng-template>
+
+
+<!-- Phần thanh toán bên phải -->
+<div class="payment-summary">
+  <div class="summary-header">
+    <label for="">Tạm tính: {{ TongTienTamTinh }} VND</label>
+  </div>
+
+  <div class="form-group">
+    <label class="input-label" for="voucher">Voucher:</label>
+    <select id="voucher" [(ngModel)]="chonVoucher" (change)="getTongTienThanhToan()" class="selectoption">
+      <option [ngValue]="null"> Chọn voucher </option>
+      <option *ngFor="let voucher of vouchers" [ngValue]="voucher">
+        {{ voucher.ten }}
+      </option>
+    </select>
+  </div>
+
+  <!-- giá trị giảm và giảm tối đa -->
+  <div class="max-sale" *ngIf="chonVoucher">
+    <label>{{ getTinhVoucher() }}</label>
+  </div>
+
+  <div class="summary-item">
+    <label>Phí vận chuyển: {{ shippingFee }} VND</label>
+    <p></p>
+  </div>
+
+  <div class="form-group">
+    <label class="input-label" for="payment-method">Chọn phương thức thanh toán:</label>
+    <select id="payment-method" [(ngModel)]="chonPhuongThucThanhToan" class="selectoption">
+      <option *ngFor="let method of phuongThucThanhToan" [value]="method.id">
+        {{ method.ten }}
+      </option>
+    </select>
+  </div>
+
+  <div></div>
+  <div class="summary-item">
+    <label for="">Tổng tiền thanh toán: {{ tongTienThanhToan }} VND</label>
+
+  </div>
+  <a href="" (click)="backSanpham(); $event.preventDefault()" class="back-to-cart">
+  <i class="bi bi-box-arrow-left"></i> Quay lại
+</a>
+  <button class="btn-checkout" (click)="createThanhToan()">Đặt hàng</button>
+</div>
+
+
+<!-- Modal Chức Năng Sau Thanh Toán -->
+<div *ngIf="modalthongbao" class="modal-overlayls" (click)="closeModal()">
+  <div class="modal-contentls">
+    <h3>Chọn hành động</h3>
+    <button (click)="viewInvoiceDetails()">Xem Chi Tiết Đơn Hàng</button>
+    <button (click)="viewInvoiceHistory()">Xem Lịch Sử Đơn Hàng</button>
+    <button (click)="goHome()">Quay Về Trang Chủ</button>
+  </div>
+</div>

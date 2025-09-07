@@ -1,0 +1,317 @@
+<p class="title">Danh sách khách hàng</p>
+<div class="input-field-search">
+  <label class="lable-search" for="trangThai">Trạng Thái:</label>
+  <select id="trangThai" [(ngModel)]="selectedTrangThai" (change)="loadData()" class="input">
+    <option [value]="3">Tất cả khách hàng</option>
+    <option [value]="1">Hoạt động</option>
+    <option [value]="0">Không hoạt động</option>
+  </select>
+</div>
+
+<div class="header-container" style="margin-top: -100px;">
+  <button (click)="openModal()" class="btn btn-primary add-product-button">Thêm Khách Hàng</button>
+  <div class="search-container">
+    <p>Tìm Kiếm:</p>
+    <input type="text" (input)="searchKhachHangTheoTen()" class="input search-input"
+      placeholder="Nhập tên khách hàng cần tìm..." [(ngModel)]="searchText" />
+  </div>
+  
+</div>
+
+<div class="table-container">
+  <div class="table-scrollable">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tên</th>
+          <th>Giới tính</th>
+          <th>Email</th>
+          <th>Số điện thoại</th>
+          <th>mật khẩu</th>
+          <th>Ngày Tạo</th>
+          <th>Ngày Sửa</th>
+          <th>Trạng thái</th>
+          <th colspan="2" style="text-align: center;">Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let khachhang of khachhangs">
+          <td>{{ khachhang.ma }}</td>
+          <td>{{ khachhang.ten }}</td>
+          <td>{{ khachhang.gioiTinh ? 'Nam' : 'Nữ' }}</td>
+          <td>{{ khachhang.email }}</td>
+          <td>{{ khachhang.soDienThoai }}</td>
+          <td>{{ khachhang.matKhau}}</td>
+          <td>{{ khachhang.ngayTao}}</td>
+          <td>{{ khachhang.ngaySua}}</td>
+          <td>{{ khachhang.trangThai === 1 ? 'Hoạt động' : 'Không hoạt động' }}</td>
+          <td>
+            <button (click)="showDetail(khachhang.id)" class="button btn-primary">Chi tiết</button>
+            <button (click)="editKhachHang(khachhang.id)" class="button btn-primary">Sửa</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-actions ">
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+      <ul class="pagination">
+        <!-- Nút Trang trước -->
+        <li class="page-item" [class.disabled]="currentPage === 0">
+          <button class="page-link" (click)="goToPreviousPage()" [disabled]="currentPage === 0">
+            &laquo;
+          </button>
+        </li>
+        <li class="page-item" *ngFor="let page of visiblePages" [class.active]="currentPage === page">
+          <button class="page-link" (click)="goToPage(page)">{{ page + 1 }}</button>
+        </li>
+        <!-- Nút Trang sau -->
+        <li class="page-item" [class.disabled]="currentPage >= totalPages - 1">
+          <button class="page-link" (click)="goToNextPage()" [disabled]="currentPage >= totalPages - 1">
+            &raquo;
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+
+
+
+  <!-- Modal hiển thị chi tiết voucher -->
+  <div class="modal-overlay" *ngIf="showModalDetail" (click)="closeModalDetail()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModalDetail()">×</button>
+      <p class="titleadd">Chi tiết khách hàng</p> <br> <br>
+
+      <!-- Form hiển thị chi tiết voucher -->
+      <form *ngIf="selectedKhachHang">
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="selectedKhachHang.ma" name="ma" readonly />
+            <label for="ma">Mã khách hàng</label>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="selectedKhachHang.ten" name="ten" readonly />
+            <label for="ten">Tên khách hàng</label>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [value]="selectedKhachHang.gioiTinh ? 'Nam' : 'Nữ'" readonly />
+            <label for="gioiTinh">Giới tính</label>
+          </div>
+          <div class="input-field">
+            <input type="email" class="input" [(ngModel)]="selectedKhachHang.email" name="email" readonly />
+            <label for="email">Email</label>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-field">
+            <input type="number" class="input" [(ngModel)]="selectedKhachHang.soDienThoai" name="soDienThoai" readonly />
+            <label for="soDienThoai">Số điện thoại</label>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="selectedKhachHang.matKhau" name="matKhau" readonly />
+            <label for="matKhau">Mật khẩu</label>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [value]="selectedKhachHang.trangThai ? 'Hoạt động' : 'Không hoạt động'" style="width: 182px;"
+              readonly />
+            <label for="trangThai">Trạng thái</label>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+
+
+
+
+  <div class="modal-overlay" *ngIf="showModalEdit" (click)="closeModalEdit()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModalEdit()">×</button>
+      <p class="titleadd">Chi tiết khách hàng</p> <br> <br>
+
+
+
+      
+      <form (ngSubmit)="updateKhachHang()" #khachHangForm="ngForm">
+        <div class="input-row">
+          <!-- <div class="input-field">
+            
+            <input type="text" class="input" [(ngModel)]="khachHangEdit.id" name="id" readonly />
+            <label for="id">Id</label>
+          </div> -->
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachHangEdit.ma" name="ma" required readonly />
+            <label for="ma">Mã khách hàng</label>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachHangEdit.ten" name="ten" required
+              (input)="clearErrorEdit('ten')" />
+            <label for="ten">Tên khách hàng</label>
+            <div class="tooltip-error" *ngIf="errors.ten">
+              {{ errors.ten}}
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+           <div class="input-field">
+            <select class="input" [(ngModel)]="khachHangEdit.gioiTinh"name="gioiTinh" required
+              (change)="clearErrorEdit('gioiTinh')">
+              <option [value]="true">Nam</option>
+              <option [value]="false">Nữ</option>
+            </select>
+            <label for="gioiTinh">Giới tính</label>
+            <div class="tooltip-error" *ngIf="errors.gioiTinhh">
+              {{ errors.gioiTinh}}
+            </div>
+          </div> 
+          <div class="input-field">
+            <input type="email" class="input" [(ngModel)]="khachHangEdit.email" name="email" required
+              (input)="clearErrorEdit('email')" />
+            <label for="email">Email</label>
+            <div class="tooltip-error" *ngIf="errors.email">
+              {{ errors.email}}
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachHangEdit.soDienThoai" name="soDienThoai" required
+              (input)="clearErrorEdit('soDienThoai')" />
+            <label for="soDienThoai">Số điện thoại</label>
+            <div class="tooltip-error" *ngIf="errors.soDienThoai">
+              {{ errors.soDienThoai}}
+            </div>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachHangEdit.matKhau" name="matKhau" required />
+            <label for="matKhau">Mật khẩu</label>
+            <div class="tooltip-error" *ngIf="errors.matKhau">
+              {{ errors.matKhau}}
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-field">
+            <select class="input" [(ngModel)]="khachHangEdit.trangThai"  [value]="khachHangEdit.trangThai" name="trangThai" required style="width: 182px;"
+              (change)="clearErrorEdit('trangThai')">
+              <option [value]="1">Hoạt động</option>
+              <option [value]="0">Không hoạt động</option>
+            </select>
+            <label for="trangThai">Trạng thái</label>
+            <div class="tooltip-error" *ngIf="errors.trangThai">
+              {{ errors.trangThai}}
+            </div>
+          </div> 
+        </div>
+
+        <div class="button-container">
+          <button type="submit" class="button btn-primary">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div> 
+
+
+ 
+
+
+
+
+
+
+  <!-- Them -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeModal()">×</button>
+      <p class="titleadd">Thêm khách hàng</p> <br> <br>
+      <form (ngSubmit)="addKhachHang()" #khachHangForm="ngForm">
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachhang.ma" name="ma" required readonly />
+            <label for="ma">Mã khách hàng</label>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachhang.ten" name="ten" required #ten="ngModel"
+              (input)="clearError('ten')" />
+            <label for="ten">Tên khách hàng</label>
+            <div class="tooltip-error" *ngIf="errors.ten">
+              {{ errors.ten}}
+            </div>
+          </div>
+
+        </div>
+        <div class="input-row">
+          <div class="input-field">
+            <select class="input" [(ngModel)]="khachhang.gioiTinh" name="gioiTinh" required
+              (change)="clearError('gioiTinh')">
+              <option [value]="true">Nam</option>
+              <option [value]="false">Nữ</option>
+            </select>
+            <label for="gioiTinh">Giới tính</label>
+            <div class="tooltip-error" *ngIf="errors.gioiTinh">
+              {{ errors.gioiTinh}}
+            </div>
+          </div>
+          
+          <div class="input-field">
+            <input type="email" class="input" [(ngModel)]="khachhang.email" name="email" required #email="ngModel"
+              (input)="clearError('email')" />
+            <label for="email">Email</label>
+            <div class="tooltip-error" *ngIf="errors.email">
+              {{ errors.email}}
+            </div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachhang.soDienThoai" name="soDienThoai" required #soDienThoai="ngModel"
+              (input)="clearError('soDienThoai')" />
+            <label for="soDienThoai">Số điện thoại</label>
+            <div class="tooltip-error" *ngIf="errors.soDienThoai">
+              {{ errors.soDienThoai}}
+            </div>
+          </div>
+          <div class="input-field">
+            <input type="text" class="input" [(ngModel)]="khachhang.matKhau" name="matKhau" required #matKhau="ngModel"
+              (input)="clearError('matKhau')" />
+            <label for="matKhau">Mật khẩu</label>
+            <div class="tooltip-error" *ngIf="errors.matKhau">
+              {{ errors.matKhau}}
+            </div>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-field">
+            <select class="input" [(ngModel)]="khachhang.trangThai" name="trangThai" required style="width:185px;"
+              (change)="clearError('trangThai')">
+              <option [value]="1">Hoạt động</option>
+              <option [value]="0">Không hoạt động</option>
+            </select>
+            <label for="trangThai">Trạng thái</label>
+            <div class="tooltip-error" *ngIf="errors.trangThai">
+              {{ errors.trangThai}}
+            </div>
+          </div>
+        </div>
+        <div class="button-container">
+          <button type="submit" class="button btn-primary">Thêm khách hàng</button>
+        </div>
+      </form>
+    </div>
+  </div>

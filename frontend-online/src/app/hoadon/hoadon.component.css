@@ -1,0 +1,861 @@
+/* Overlay phủ toàn màn hình */
+.modal-header button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: transparent; /* bỏ nền xám mặc định */
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ccc !important;   /* ép màu chữ */
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+
+.modal-header button:hover {
+  color: #5fbdad !important; /* xanh mint khi hover */
+}
+
+.modal-header .active {
+  color: #5fbdad !important; /* xanh mint khi active */
+  font-weight: bold;
+  border-bottom: 3px solid #5fbdad;
+}
+
+/* Container form */
+.add-address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* khoảng cách đều giữa các input */
+  margin-top: 15px;
+}
+
+/* Input + Select */
+.add-address-form .form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #3a3f44;
+  color: #fff;
+  font-size: 15px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-address-form .form-control:focus {
+  border-color: #5fbdad;
+  box-shadow: 0 0 6px rgba(95, 189, 173, 0.5);
+  outline: none;
+}
+
+/* Placeholder option */
+.add-address-form select option[disabled] {
+  color: #999;
+}
+
+/* Nút lưu */
+.btn-save {
+  background-color: #5fbdad;
+  color: #272B2D;
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 8px;
+}
+
+.btn-save:hover {
+  background-color: #4aa195;
+}
+
+/* Nút đóng */
+.close-btn {
+  width: 100%;
+  background-color: #6c757d;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 12px;
+}
+
+.close-btn:hover {
+  background-color: #555;
+}
+
+/* Modal chọn địa chỉ */
+
+.modal-content {
+  background: #2f3437;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  color: #fff;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Header tab */
+.modal-header {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #444;
+}
+
+.modal-header button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #bbb;
+  transition: all 0.3s ease;
+}
+
+.modal-header button:hover {
+  color: #5fbdad;
+}
+
+.modal-header .active {
+  color: #5fbdad;
+  font-weight: bold;
+  border-bottom: 3px solid #5fbdad;
+}
+
+/* Hộp chứa địa chỉ */
+.address-container {
+  border: 1px solid #444;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background-color: #3a3f44;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Thông tin */
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+/* Nhóm nút Sửa / Xóa */
+.btn-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-edit, .btn-delete {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-edit {
+  background-color: #5fbdad;
+  color: #272B2D;
+}
+.btn-edit:hover {
+  background-color: #4aa195;
+}
+
+.btn-delete {
+  background-color: #ff6b6b;
+  color: #fff;
+}
+.btn-delete:hover {
+  background-color: #d9534f;
+}
+
+/* Nút đóng */
+.close-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #6c757d;
+  color: #fff;
+  cursor: pointer;
+}
+.close-btn:hover {
+  background-color: #555;
+}
+
+.modal-overlayls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* nền mờ */
+  display: flex;
+  justify-content: center;  /* căn giữa ngang */
+  align-items: center;      /* căn giữa dọc */
+  z-index: 3000; /* nằm trên cùng */
+}
+
+/* Hộp modal */
+.modal-contentls {
+  background: #2f3437;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  color: #fff;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Tiêu đề */
+.modal-contentls h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #5fbdad;
+}
+
+/* Các nút hành động */
+.modal-contentls button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #5fbdad;
+  color: #272B2D;
+  transition: all 0.2s ease;
+}
+
+.modal-contentls button:hover {
+  background-color: #4aa195;
+}
+
+/* Hiệu ứng mở modal */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Danh sách địa chỉ ----- */
+/* ----- FORM ĐẶT HÀNG ----- */
+.payment-summary {
+  position: relative; /* bỏ fixed để không che màn hình */
+  width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background-color: #2f3437;
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Tiêu đề và label */
+.summary-header h4,
+.summary-header label {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5fbdad;
+  margin-bottom: 8px;
+}
+
+/* Item hiển thị giá, phí ship, tổng tiền */
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 5px 0;
+  border-bottom: 1px dashed #444;
+}
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+/* Select và input */
+.payment-summary select,
+.payment-summary input {
+  background-color: #2b2f31;
+  border: 1px solid #5fbdad;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #fff;
+  width: 100%;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+}
+
+.payment-summary select:focus,
+.payment-summary input:focus {
+  border-color: #4aa195;
+  box-shadow: 0 0 5px #4aa195;
+  outline: none;
+}
+
+/* ----- NÚT ----- */
+.btn-checkout {
+  background-color: #5fbdad;
+  color: #272B2D;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-checkout:hover {
+  background-color: #4aa195;
+}
+
+.back-to-cart {
+  display: inline-block;
+  margin-top: 10px;
+  text-align: center;
+  color: #5fbdad;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-to-cart:hover {
+  color: #4aa195;
+}
+
+/* Overlay phủ toàn màn hình */
+.edit-modal-footer {
+  display: flex;
+  justify-content: center; /* căn giữa 2 nút */
+  gap: 15px; /* khoảng cách giữa 2 nút */
+  margin-top: 15px;
+}
+
+.edit-modal-footer .btn-save-edit {
+  width: auto;       /* bỏ full width */
+  min-width: 120px;  /* cho nút đều nhau */
+  flex: 1;           /* chia đều chiều ngang */
+  
+}
+.edit-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* Nền mờ tối */
+  display: flex;
+  justify-content: center;  /* Căn giữa ngang */
+  align-items: center;      /* Căn giữa dọc */
+  z-index: 1000;
+}
+
+/* Modal box */
+.edit-modal {
+  width: 400px;
+  max-width: 90%;
+  background: #2c2f33;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  animation: fadeIn 0.3s ease; /* Hiệu ứng xuất hiện */
+}
+
+/* Header */
+.edit-modal-header h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: #f1f1f1;
+}
+
+/* Input đẹp hơn */
+.edit-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #f7fbff;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+}
+
+.edit-input:focus {
+  border: 1px solid #4a90e2;
+  background: #ffffff;
+}
+
+/* Nút bấm */
+.btn-save-edit {
+  width: 100%;
+  padding: 10px;
+  border: 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+
+      margin-top: 10px;
+    border-bottom-width: 20px
+}
+
+
+.btn-save-edit:first-of-type {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.btn-save-edit:first-of-type:hover {
+  background-color: #357ABD;
+}
+
+.btn-save-edit:last-of-type {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-save-edit:last-of-type:hover {
+  background-color: #555;
+}
+
+/* Hiệu ứng mở modal */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.address-list {
+  margin: 0;
+  padding: 5px;
+  width: 600px;
+  margin-left: 100px;
+}
+ul.address-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+li.address-item {
+  list-style-type: none;
+}
+.address-item {
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  width: 413px;
+  color: #fff;
+}
+
+.address-item-select {
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.address-scroll-wrapper {
+  max-height: 420px;
+  width: 470px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  right: 35px;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+}
+
+/* Scrollbar */
+.address-scroll-wrapper::-webkit-scrollbar {
+  width: 10px;
+  background-color: transparent;
+}
+.address-scroll-wrapper::-webkit-scrollbar-track {
+  background: #2f3437;
+  border-left: 1px solid #444;
+}
+.address-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #5fbdad;
+  border-radius: 6px;
+  border: 2px solid #2f3437;
+}
+
+.customer-info {
+  display: flex;
+  gap: 20px;
+}
+.customer-name,
+.customer-phone {
+  display: inline-block;
+  margin: 30px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.address-item-select:hover,
+.address-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.address-container {
+  border: 1px solid #444;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background-color: #2f3437;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+.address-container p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* ----- Modal ----- */
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.3s ease-in-out;
+}
+.modal-content {
+  background-color: #2f3437;
+  color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 480px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 2px solid #444;
+  margin-bottom: 15px;
+}
+.modal-header button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  cursor: pointer;
+  background: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #bbb;
+  transition: all 0.3s ease-in-out;
+  border-bottom: 3px solid transparent;
+}
+.modal-header button:hover {
+  color: #5fbdad;
+}
+.modal-header .active {
+  color: #5fbdad;
+  font-weight: bold;
+  border-bottom: 3px solid #5fbdad;
+}
+.modal-body {
+  padding: 10px;
+}
+
+/* Địa chỉ được chọn */
+.address-item.selected {
+  background-color: #5fbdad;
+  border-color: #5fbdad;
+  color: #272B2D;
+  font-weight: bold;
+}
+
+/* Button edit/delete */
+.btn-edit {
+  color: #5fbdad;
+}
+.btn-edit:hover {
+  color: #4aa195;
+}
+.btn-delete {
+  color: #ff6b6b;
+}
+.btn-delete:hover {
+  color: #d9534f;
+}
+
+/* Form thêm địa chỉ */
+.add-address-form input,
+.add-address-form select {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  border: none;
+  border-bottom: 1px solid #5fbdad;
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+.add-address-form label {
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Button */
+.btn-save, .close-btn {
+  width: 100%;
+  max-width: 410px;
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0 auto;
+}
+.btn-save {
+  background-color: #5fbdad;
+  color: #272B2D;
+  font-weight: bold;
+}
+.close-btn {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+/* Edit modal */
+.edit-modal {
+  background-color: #2f3437;
+  color: #fff;
+}
+.edit-input,
+.edit-select {
+  background: transparent;
+  border-bottom: 1px solid #5fbdad;
+  color: #fff;
+}
+.edit-input:focus,
+.edit-select:focus {
+  border-color: #4aa195;
+}
+
+/* Sản phẩm giỏ hàng */
+.gio-hang-item {
+  display: flex;
+  border-radius: 10px;
+  background-color: #2f3437;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  margin: 5px 100px;
+  padding: 10px;
+  width: 600px;
+}
+.gio-hang-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.item-image {
+  width: 60px;      /* thu nhỏ khung chứa */
+  height: 60px;
+  margin-right: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* giữ nguyên tỉ lệ ảnh */
+  border-radius: 6px;  /* bo góc cho đẹp */
+}
+.item-details {
+  flex-grow: 1;
+}
+.item-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+.item-info p {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+/* Thanh toán */
+.payment-summary {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  width: 650px;
+  height: 100%;
+  background-color: #2f3437;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+.summary-header h4,
+label {
+  color: #5fbdad;
+}
+.summary-item p,
+.summary-header p {
+  font-size: 1rem;
+  margin-right: 90px;
+  color: #fff;
+}
+.selectoption {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #5fbdad;
+  color: #fff;
+  padding: 10px;
+}
+.selectoption:focus {
+  border-bottom: 2px solid #4aa195;
+}
+.btn-checkout {
+  background-color: #5fbdad;
+  color: #272B2D;
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-checkout:hover {
+  background-color: #4aa195;
+}
+.back-to-cart {
+  color: #5fbdad;
+  font-weight: bold;
+}
+.back-to-cart:hover {
+  color: #4aa195;
+}
+
+/* Modal xác nhận */
+.modal-contentls {
+  background-color: #2f3437;
+  color: #fff;
+}
+.modal-contentls button {
+  background: #5fbdad;
+  color: #272B2D;
+}
+.modal-contentls button:hover {
+  background: #4aa195;
+}
+
+/* Nút thêm địa chỉ */
+.addDiaChi {
+  background-color: #5fbdad;
+  color: #272B2D;
+  border: none;
+  border-radius: 20px;
+  width: 100px;
+  font-weight: bold;
+}
+/* Style cho select */
+select {
+  background-color: #2b2f31;   /* nền tối đồng bộ */
+  color: #5fbdad;              /* chữ xanh */
+  border: 1px solid #5fbdad;   /* viền xanh */
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+/* Các thẻ văn bản */
+/* Placeholder trắng hoàn toàn */
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: #ffffff !important;  /* trắng 100% */
+  opacity: 1 !important;
+}
+
+/* Option disabled trong select cũng trắng */
+select option[disabled] {
+  color: #ffffff !important;
+}
+
+/* Khi focus */
+select:focus {
+  outline: none;
+  border-color: #5fbdad;
+  box-shadow: 0 0 5px #5fbdad;
+}
+
+/* Style cho option */
+select option {
+  background-color: #2b2f31;
+  color: #5fbdad;
+}
+/* Áp dụng cho toàn trang */
+body {
+  color: #ffffff !important;
+}
+
+/* Các thẻ văn bản */
+p, span, label, div, h1, h2, h3, h4, h5, h6 {
+  color: #faf7f7 !important;
+}
+
+/* Nút bấm */
+button {
+  color: #1b0e0e !important;
+}
+
+/* Input, select, textarea */
+input, select, textarea {
+  background-color: #2b2f31;  /* nền tối */
+  color: #ffffff !important; /* chữ trắng */
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+/* Option trong select */
+select option {
+  background-color: #2b2f31;
+  color: #ffffff !important;
+}
+

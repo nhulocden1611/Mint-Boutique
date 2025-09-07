@@ -1,0 +1,109 @@
+/* List hóa đơn không có dấu chấm và không khoảng cách */
+.hoa-don-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Tạo kiểu cho mỗi item hóa đơn */
+.hoa-don-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: #2c2c2c; /* nền tối */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  color: #eee; /* chữ sáng */
+}
+
+.hoa-don-item:hover {
+  transform: translateY(-4px);
+}
+
+/* Cấu hình cho ảnh sản phẩm */
+.product-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  margin-right: 20px;
+  border-radius: 6px;
+}
+
+/* Thông tin hóa đơn */
+.hoa-don-info {
+  flex: 1;
+}
+
+.hoa-don-info p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #ddd;
+}
+
+.hoa-don-info p strong {
+  color: #5fbdad; /* nhấn mạnh label */
+}
+
+/* Trạng thái đơn hàng */
+.trang-thai {
+  white-space: nowrap;
+  font-weight: bold;
+  color: #e74c3c;
+  margin-left: 15px;
+}
+
+/* Bộ lọc trạng thái */
+.status-filter-container {
+  background: #1e1e1e;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+.status-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status-filter button {
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.status-filter button:hover {
+  color: #5fbdad;
+  border-bottom: 2px solid #5fbdad;
+}
+
+.status-filter button.active {
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 2px solid #5fbdad;
+}
+
+/* Nút trở lại */
+.back {
+  text-decoration: none;
+  font-weight: 500;
+  color: #5fbdad;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 15px;
+  transition: color 0.3s;
+}
+.back:hover {
+  color: #4aa193;
+}
