@@ -324,7 +324,7 @@ GO
 -- PHẦN INSERT DỮ LIỆU
 -- ==============================
 
-USE dream_store;
+USE mint_boutique
 GO
 
 -- 1. mau_sac
@@ -427,37 +427,18 @@ INSERT INTO nhan_vien (id_vai_tro, ma, ten, gioi_tinh, ngay_sinh, email, so_dien
 (2,'NV03',N'Lê Văn C',1,'1993-03-03','c@example.com','0900000003','lvc','123456','/images/nhanvien/nv03.jpg',GETDATE()),
 (2,'NV04',N'Phạm Thị D',0,'1995-04-04','d@example.com','0900000004','ptd','123456','/images/nhanvien/nv04.jpg',GETDATE()),
 (2,'NV05',N'Hoàng Văn E',1,'1998-05-05','e@example.com','0900000005','hve','123456','/images/nhanvien/nv05.jpg',GETDATE());
-UPDATE khach_hang
-SET ten = NULL,
-    gioi_tinh = NULL,
-    email = NULL,
-    so_dien_thoai = NULL,
-    mat_khau = NULL
-WHERE id = 1;
-UPDATE khach_hang
-SET ten = N'Khách vãng lai',
-    gioi_tinh = NULL,
-    email = NULL,
-    so_dien_thoai = NULL,
-    mat_khau = NULL
-WHERE id = 1;
 
-DELETE FROM dia_chi_khach_hang WHERE id_khach_hang = 1;
-DELETE FROM khach_hang WHERE id = 1;
--- Tạo khách hàng vãng lai mặc định (id = 1, không có tên)
-SET IDENTITY_INSERT khach_hang ON;
 
-INSERT INTO khach_hang (id, ten, gioi_tinh, email, so_dien_thoai, mat_khau, ngay_tao) VALUES
-(1, NULL, NULL, NULL, NULL, NULL, GETDATE());
-
-SET IDENTITY_INSERT khach_hang OFF;
--- 14. khach_hang
+-- 14. khach_hang (có khách vãng lai id = 1 ngay từ đầu)
 INSERT INTO khach_hang (ten, gioi_tinh, email, so_dien_thoai, mat_khau, ngay_tao) VALUES
+(N'Khách vãng lai', NULL, NULL, NULL, NULL, GETDATE()), -- id = 1
 (N'Nguyễn Văn F',1,'f@example.com','0900000006','123456',GETDATE()),
 (N'Trần Thị G',0,'g@example.com','0900000007','123456',GETDATE()),
 (N'Lê Văn H',1,'h@example.com','0900000008','123456',GETDATE()),
 (N'Phạm Thị I',0,'i@example.com','0900000009','123456',GETDATE()),
 (N'Hoàng Văn J',1,'j@example.com','0900000010','123456',GETDATE());
+
+
 
 -- 15. dia_chi_khach_hang
 INSERT INTO dia_chi_khach_hang (id_khach_hang, ten_nguoi_nhan, sdt_nguoi_nhan, dia_chi_cu_the, phuong_xa, quan_huyen, tinh_thanh_pho, ngay_tao) VALUES
