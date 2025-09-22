@@ -75,7 +75,7 @@
   </div>
 
   <!-- Dropdown chọn size -->
-  <div class="input-group" style="padding-left: 150px;">
+  <div class="input-group">
     <select class="custom-input" style="width: 170px;" [(ngModel)]="sizeSearch" (ngModelChange)="filterSanPham()">
       <option value="">Tất cả size</option>
       <option *ngFor="let size of danhSachSize" [value]="size">{{ size }}</option>
@@ -202,7 +202,7 @@
     </h2>
     <div class="input-group">
       <label style="color: #294764; font-weight: bold;" for="paymentMethod">Phương thức thanh toán</label>
-      <select id="paymentMethod" [(ngModel)]="selectedPaymentMethod" class="custom-input" style="width: 285px;"
+      <select id="paymentMethod" [(ngModel)]="selectedPaymentMethod" class="custom-input" 
         (ngModelChange)="kiemTraMoModal()" [disabled]="!selectedInvoice">
         <option [ngValue]="null">Chọn phương thức thanh toán</option>
         <option *ngFor="let method of paymentMethods" [ngValue]="method.id">

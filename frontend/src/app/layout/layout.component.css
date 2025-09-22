@@ -4,10 +4,10 @@
   font-family: "Segoe UI", Roboto, sans-serif;
 }
 
-/* Sidebar styles */
+/* Sidebar */
 mat-sidenav {
-  width: 250px;
-  background: #1f2937; /* xanh đậm */
+  width: 200px;
+  background: #000000;
   color: #fff;
   border-right: 1px solid #374151;
 }
@@ -18,7 +18,7 @@ mat-sidenav a {
   display: flex;
   align-items: center;
   padding: 12px 20px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   transition: all 0.3s ease;
   border-radius: 6px;
@@ -32,12 +32,12 @@ mat-sidenav a i {
 }
 
 mat-sidenav a:hover {
-  background: #374151;
+  background: #000000;
   color: #fff;
 }
 
 .active-link {
-  background-color: #2563eb !important;
+  background-color: #5FBDAD !important;
   color: #fff !important;
   font-weight: 600;
 }
@@ -52,10 +52,10 @@ mat-sidenav a:hover {
 }
 
 .logo {
-  width: 100px;
+  width: 80px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #2563eb;
+  border: 3px solid #5FBDAD;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
@@ -69,11 +69,8 @@ mat-sidenav-content {
 .modal-overlay,
 .modal-overlay-confirm {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(31, 41, 55, 0.6);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -117,7 +114,7 @@ mat-sidenav-content {
 }
 
 .product-table thead {
-  background: #2563eb;
+  background: #5FBDAD;
   color: white;
 }
 
@@ -133,13 +130,18 @@ mat-sidenav-content {
 }
 
 .product-table tbody tr:hover {
-  background: #eff6ff;
+  background: #e6f7f3;
+}
+
+.product-table tr.selected {
+  background: #d1f2ec !important;
+  opacity: 0.9;
 }
 
 /* Buttons */
 .button.btn-primary {
   padding: 6px 14px;
-  background: #2563eb;
+  background: #5FBDAD;
   color: white;
   border: none;
   border-radius: 6px;
@@ -149,7 +151,7 @@ mat-sidenav-content {
 }
 
 .button.btn-primary:hover {
-  background: #1d4ed8;
+  background: #4ca395;
 }
 
 /* Footer buttons */
@@ -168,35 +170,29 @@ mat-sidenav-content {
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
+  color: white;
 }
 
 .btn-logout {
   background: #dc2626;
-  color: white;
-}
-
-.btn-close {
-  background: #6b7280;
-  color: white;
 }
 
 .btn-logout:hover {
   background: #b91c1c;
 }
 
-.btn-close:hover {
-  background: #4b5563;
+.btn-close {
+  background: #6b7280;
 }
 
-.product-table tr.selected {
-  background: #dbeafe !important;
-  opacity: 0.8;
+.btn-close:hover {
+  background: #4b5563;
 }
 
 /* Animations */
 @keyframes fadeInOverlay {
   from { background: rgba(0, 0, 0, 0); }
-  to { background: rgba(31, 41, 55, 0.6); }
+  to { background: rgba(0, 0, 0, 0.6); }
 }
 
 @keyframes scaleFadeIn {

@@ -39,10 +39,10 @@
     <!-- Combobox 4 -->
     <div class="input-field">
       <select class="input" id="coAo" name="coAo" [(ngModel)]="searchFilter.coAo.id" (change)="onSearchFilterChange()">
-        <option value="" selected>Tất cả cổ áo</option>
+        <option value="" selected>Loại sản phẩm</option>
         <option *ngFor="let coAo of coAos" [value]="coAo.id">{{coAo.ten}}</option>
       </select>
-      <label for="coAo">Cổ áo</label>
+      <label for="coAo">Loại sản phẩm</label>
     </div>
 
     <!-- Combobox 5 -->
@@ -115,14 +115,14 @@
         </div>
         <div class="input-field error">
           <select class="input" id="coAo" name="coAo" [(ngModel)]="sanPhamRequest.coAo.id">
-            <option value="" selected>Chọn cổ áo</option>
+            <option value="" selected>Loại sản phẩm</option>
             <ng-container *ngFor="let coAo of coAos">
               <option *ngIf="coAo.trangThai === 1" [value]="coAo.id">
                 {{ coAo.ten }}
               </option>
             </ng-container>
           </select>          
-          <label for="coAo">Cổ áo</label>
+          <label for="coAo">Loại sản phẩm</label>
           <div *ngIf="validationErrors['coAo']" class="error-message">{{ validationErrors['coAo'] }}</div>
         </div>
       </div>
@@ -179,7 +179,7 @@
           <div class="radio-group">
             <label><input type="radio" name="thuocTinh" value="thuongHieu" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Thương hiệu</label>
             <label><input type="radio" name="thuocTinh" value="chatLieu" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Chất liệu</label>
-            <label><input type="radio" name="thuocTinh" value="coAo" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Cổ áo</label>
+            <label><input type="radio" name="thuocTinh" value="coAo" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Loại sản phẩm</label>
             <label><input type="radio" name="thuocTinh" value="mauSac" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Màu sắc</label>
             <label><input type="radio" name="thuocTinh" value="size" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Size</label>
             <label><input type="radio" name="thuocTinh" value="xuatXu" [(ngModel)]="selectedThuocTinh" (ngModelChange)="loadSelectedList()"> Xuất xứ</label>
@@ -223,7 +223,7 @@
           <th>Thương hiệu</th>
           <th>Xuất xứ</th>
           <th>Chất liệu</th>
-          <th>Cổ áo</th>
+          <th>Loại sản phẩm</th>
           <th>Giá</th>
           <th>Tổng số lượng</th>
           <th>Ngày tạo</th>
