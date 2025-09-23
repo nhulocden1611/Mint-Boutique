@@ -99,11 +99,11 @@ export class BanhangComponent implements OnInit {
   tienThua: number = 0;
   cartTotal: number = 0;
   soLuongSanPham: number = 0;
-  bankId = 'vietinbank'; // mã ngân hàng viết thường
-  accountNo = '0379083813';
+  bankId = 'tpbank'; // mã ngân hàng viết thường
+  accountNo = '0363098107';
   template = 'compact';
   addInfo = 'thanh toan hoa don';
-  accountName = 'HOANG HUY HUNG';
+  accountName = 'NGUYEN NHU LOC';
   selectedVoucher: any; // hoặc khai báo theo đúng kiểu nếu bạn có interface
   tenNhanVien: String = ''
   idNhanVien: number = 0;

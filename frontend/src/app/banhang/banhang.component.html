@@ -281,15 +281,11 @@
 </div>
 
 <!-- Overlay làm tối màn hình -->
-<div *ngIf="quetQr" class="modal-overlay">
-  <!-- Modal -->
-  <div class="modalQr">
-    <div class="modal-contentQr">
-      <button class="btn btn-danger" (click)="closeQuetQr()">X</button>
-      <div>
-        <h3>Mã QR chuyển khoản:</h3>
-        <img [src]="qrUrl" alt="QR code chuyển khoản" />
-      </div>
-    </div>
+<div *ngIf="quetQr" class="modal-overlay" (click)="closeQuetQr()">
+  <div class="modalQr" (click)="$event.stopPropagation()">
+    <button class="btn-close" (click)="closeQuetQr()">×</button>
+    <h3 class="modal-title">Mã QR chuyển khoản</h3>
+    <img [src]="qrUrl" alt="QR code chuyển khoản" />
   </div>
 </div>
+
