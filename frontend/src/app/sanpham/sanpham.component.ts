@@ -329,7 +329,7 @@ export class SanphamComponent implements OnInit {
 
   listCoAo(): void {
     this.sanphamService.getCoAo().subscribe(data => {
-      console.log("Cổ Áo Data", data);
+      console.log("Loại sản phẩm Data", data);
       this.coAos = Array.isArray(data) ? data : []; // Gán dữ liệu đúng từ thuộc tính content
     });
   }
@@ -695,7 +695,7 @@ export class SanphamComponent implements OnInit {
         this.validationErrors["chatLieu"] = "Hãy chọn chất liệu";
       }
       if (!this.sanPhamRequest.coAo.id) {
-        this.validationErrors["coAo"] = "Hãy chọn cổ áo";
+        this.validationErrors["coAo"] = "Hãy chọn Loại sản phẩm";
       }
       if (this.sanPhamRequest.trangThai === '') {
         this.validationErrors["trangThai"] = "Hãy chọn trạng thái";
@@ -727,7 +727,7 @@ export class SanphamComponent implements OnInit {
         this.validationErrors["chatLieu"] = "Hãy chọn chất liệu";
       }
       if (!this.sanPhamRequest.coAo.id) {
-        this.validationErrors["coAo"] = "Hãy chọn cổ áo";
+        this.validationErrors["coAo"] = "Hãy chọn Loại sản phẩm";
       }
       if (this.sanPhamRequest.trangThai === '') {
         this.validationErrors["trangThai"] = "Hãy chọn trạng thái";
@@ -1031,117 +1031,107 @@ export class SanphamComponent implements OnInit {
     // console.log("Cập nhật màu sắc:", this.sanPhamChiTietRequest.mauSacs);
   }
 
-  xuatFileExcel(): void {
-    const xacNhan = window.confirm("Bạn có muốn xuất file Excel không?");
-    if (!xacNhan) {
-      return; // Người dùng nhấn Cancel -> không làm gì cả
-    }
-    this.sanphamService.exportExcel().subscribe(response => {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        const arrayBuffer = e.target?.result as ArrayBuffer;
-        // Tạo workbook từ buffer nhận được
-        const workbook = new ExcelJS.Workbook();
-        await workbook.xlsx.load(arrayBuffer);
-        // Lấy sheet đầu tiên
-        const worksheet = workbook.worksheets[0];
-        // Định dạng tiêu đề (dòng đầu tiên)
-        const headerRow = worksheet.getRow(1);
-        headerRow.eachCell(cell => {
-          cell.font = { bold: true, color: { argb: '000000' } }; // Chữ đen
-          cell.alignment = { horizontal: 'center', vertical: 'middle' };
-          cell.border = {
-            top: { style: 'thin' },
-            left: { style: 'thin' },
-            bottom: { style: 'thin' },
-            right: { style: 'thin' }
-          };
-          cell.fill = {
-            type: 'pattern',
-            pattern: 'solid',
-            fgColor: { argb: 'D9EAD3' } // Màu xanh nhạt (mã ARGB)
-          };
-        });
-        // Thêm border cho toàn bộ bảng (bao gồm cả dữ liệu)
-        worksheet.eachRow((row) => {
-          row.eachCell((cell) => {
-            cell.border = {
-              top: { style: 'thin' },
-              left: { style: 'thin' },
-              bottom: { style: 'thin' },
-              right: { style: 'thin' }
-            };
-          });
-        });
-        // Xuất file Excel
-        workbook.xlsx.writeBuffer().then((buffer) => {
-          const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-          saveAs(blob, 'sanpham.xlsx');
-          alert("Xuất file thành công");
-        });
-      };
-      reader.readAsArrayBuffer(response);
-    }, error => {
-      console.error("Lỗi khi tải file Excel:", error);
-      alert("Xuất file thất bại");
-    });
+ xuatFileExcel(): void {
+  const xacNhan = window.confirm("Bạn có muốn xuất file Excel không?");
+  if (!xacNhan) {
+    return;
   }
+  this.sanphamService.exportExcel().subscribe(response => {
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const arrayBuffer = e.target?.result as ArrayBuffer;
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(arrayBuffer);
+      const worksheet = workbook.worksheets[0];
+
+      // ✅ Đổi "Cổ áo" -> "Loại sản phẩm"
+      const headerRow = worksheet.getRow(1);
+      headerRow.eachCell((cell) => {
+        if (cell.value === "Cổ áo") {
+          cell.value = "Loại sản phẩm";
+        }
+      });
+
+      // Định dạng header
+      headerRow.eachCell(cell => {
+        cell.font = { bold: true, color: { argb: '000000' } };
+        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'D9EAD3' } };
+      });
+
+      // Thêm border toàn bộ bảng
+      worksheet.eachRow(row => {
+        row.eachCell(cell => {
+          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+        });
+      });
+
+      // Xuất file
+      workbook.xlsx.writeBuffer().then((buffer) => {
+        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        saveAs(blob, 'sanpham.xlsx');
+        alert("Xuất file thành công");
+      });
+    };
+    reader.readAsArrayBuffer(response);
+  }, error => {
+    console.error("Lỗi khi tải file Excel:", error);
+    alert("Xuất file thất bại");
+  });
+}
+
 
   xuatFileExcelSanPhamChiTiet(idSanPham: number): void {
-    const xacNhan = window.confirm("Bạn có muốn xuất file Excel không?");
-    if (!xacNhan) {
-      return; // Người dùng nhấn Cancel -> không làm gì cả
-    }
-    this.sanphamService.exportExcelSanPhamChiTiet(idSanPham).subscribe(response => {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        const arrayBuffer = e.target?.result as ArrayBuffer;
-        // Tạo workbook từ buffer nhận được
-        const workbook = new ExcelJS.Workbook();
-        await workbook.xlsx.load(arrayBuffer);
-        // Lấy sheet đầu tiên
-        const worksheet = workbook.worksheets[0];
-        // Định dạng tiêu đề (dòng đầu tiên)
-        const headerRow = worksheet.getRow(1);
-        headerRow.eachCell(cell => {
-          cell.font = { bold: true, color: { argb: '000000' } }; // Chữ đen
-          cell.alignment = { horizontal: 'center', vertical: 'middle' };
-          cell.border = {
-            top: { style: 'thin' },
-            left: { style: 'thin' },
-            bottom: { style: 'thin' },
-            right: { style: 'thin' }
-          };
-          cell.fill = {
-            type: 'pattern',
-            pattern: 'solid',
-            fgColor: { argb: 'D9EAD3' }
-          };
-        });
-        // Thêm border cho toàn bộ bảng
-        worksheet.eachRow((row) => {
-          row.eachCell((cell) => {
-            cell.border = {
-              top: { style: 'thin' },
-              left: { style: 'thin' },
-              bottom: { style: 'thin' },
-              right: { style: 'thin' }
-            };
-          });
-        });
-        // Xuất file Excel
-        workbook.xlsx.writeBuffer().then((buffer) => {
-          const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-          saveAs(blob, `sanphamchitiet${idSanPham}.xlsx`);
-          alert("Xuất file thành công");
-        });
-      };
-      reader.readAsArrayBuffer(response);
-    }, error => {
-      console.error("Lỗi khi tải file Excel:", error);
-      alert("Xuất file thất bại");
-    });
+  const xacNhan = window.confirm("Bạn có muốn xuất file Excel không?");
+  if (!xacNhan) {
+    return;
   }
+  this.sanphamService.exportExcelSanPhamChiTiet(idSanPham).subscribe(response => {
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const arrayBuffer = e.target?.result as ArrayBuffer;
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.load(arrayBuffer);
+      const worksheet = workbook.worksheets[0];
+
+      // ✅ Đổi "Cổ áo" -> "Loại sản phẩm"
+      const headerRow = worksheet.getRow(1);
+      headerRow.eachCell((cell) => {
+        if (cell.value === "Cổ áo") {
+          cell.value = "Loại sản phẩm";
+        }
+      });
+
+      // Định dạng header
+      headerRow.eachCell(cell => {
+        cell.font = { bold: true, color: { argb: '000000' } };
+        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'D9EAD3' } };
+      });
+
+      // Thêm border toàn bộ bảng
+      worksheet.eachRow(row => {
+        row.eachCell(cell => {
+          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+        });
+      });
+
+      // Xuất file
+      workbook.xlsx.writeBuffer().then((buffer) => {
+        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        saveAs(blob, `sanphamchitiet${idSanPham}.xlsx`);
+        alert("Xuất file thành công");
+      });
+    };
+    reader.readAsArrayBuffer(response);
+  }, error => {
+    console.error("Lỗi khi tải file Excel:", error);
+    alert("Xuất file thất bại");
+  });
+}
+
   // sửa sản phẩm chi tiết
   updateSanPhamChiTiet(): void {
     const confirmed = confirm("Bạn có chắc chắn muốn sửa sản phẩm chi tiết?");
