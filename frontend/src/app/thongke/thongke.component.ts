@@ -37,12 +37,12 @@ export class ThongkeComponent implements OnInit {
   topProductYear: number = new Date().getFullYear();
   isMonthDisabled: boolean = true;
 
-  // Thêm các properties mới
+  // Bộ lọc tùy chỉnh
   startDate: string | null = null;
   endDate: string | null = null;
   errorMessage: string | null = null;
 
-  // Thêm các biến mới cho top sản phẩm theo khoảng ngày
+  // Top sản phẩm theo khoảng ngày
   topStartDate: string | null = null;
   topEndDate: string | null = null;
   topPage: number = 0;
@@ -65,17 +65,14 @@ export class ThongkeComponent implements OnInit {
     this.loadBieuDoNam();
     this.destroyChart();
 
-    // 👉 Đặt lại tháng và năm hiện tại
     const currentMonth = new Date().getMonth() + 1;
     const currentYear = new Date().getFullYear();
 
-    // Nếu là "Hôm nay" hoặc "Tất cả" thì reset giá trị và cập nhật vào combobox
     if (type === 'Hôm nay' || type === 'Tất cả') {
       this.selectedMonth = currentMonth;
       this.selectedYear = currentYear;
     }
 
-    // Gọi API tương ứng
     if (type === 'Hôm nay') {
       this.thongKeService.thongKeTongQuan(type).subscribe(data => {
         this.thongKeData = data;
@@ -87,12 +84,11 @@ export class ThongkeComponent implements OnInit {
         this.loadBieuDoNam();
       });
     } else {
-      // Nếu là "Theo tháng/năm" thì load theo tháng
       this.onMonthChange();
     }
   }
 
-    onMonthClick(): void {
+  onMonthClick(): void {
     if (this.selectedMonth === new Date().getMonth() + 1 && this.selectedYear === new Date().getFullYear()) {
       this.onMonthChange();
     }
@@ -107,7 +103,6 @@ export class ThongkeComponent implements OnInit {
   onMonthSelectClick(): void {
     const currentMonth = new Date().getMonth() + 1;
     const currentYear = new Date().getFullYear();
-
     if (this.topProductMonth === currentMonth && this.topProductYear === currentYear) {
       this.loadTopSanPhamThangNay();
     }
@@ -115,13 +110,11 @@ export class ThongkeComponent implements OnInit {
 
   onYearSelectClick(): void {
     const currentYear = new Date().getFullYear();
-
     if (this.topProductYear === currentYear) {
       this.loadTopSanPhamNamNay();
     }
   }
 
-  
   onMonthChange(): void {
     this.selectedType = '';
     if (this.selectedType === 'Hôm nay' || this.selectedMonth === 0) {
@@ -129,7 +122,6 @@ export class ThongkeComponent implements OnInit {
       return;
     }
 
-    // Gọi dữ liệu tổng quan theo tháng và năm
     this.thongKeService.getThongKeTongQuan(this.selectedMonth, this.selectedYear).subscribe(
       (data: ThongKeResponse) => {
         this.thongKeData = data;
@@ -139,7 +131,6 @@ export class ThongkeComponent implements OnInit {
       }
     );
 
-    // Gọi dữ liệu biểu đồ doanh thu từng ngày
     this.thongKeService.thongKeTungNgayTrongThang(this.selectedMonth, this.selectedYear).subscribe(
       (data: ThongKeThangNayResponse[]) => {
         if (!data || data.length === 0 || !data.some(item => item.tongDoanhThu > 0)) {
@@ -151,19 +142,12 @@ export class ThongkeComponent implements OnInit {
         this.renderChart(labels, values, 'Doanh thu từng ngày trong tháng');
       },
       (error) => {
-
-        this.thongKeData = {
-          soHoaDon: 0,
-          tongDoanhThu: 0,
-          soKhachHang: 0
-        };
-        console.log("tk", this.thongKeData)
+        this.thongKeData = { soHoaDon: 0, tongDoanhThu: 0, soKhachHang: 0 };
         this.destroyChart();
         console.error('Lỗi khi lấy dữ liệu doanh thu ngày trong tháng:', error);
       }
     );
   }
-
 
   onYearChange(): void {
     this.selectedType = '';
@@ -171,17 +155,15 @@ export class ThongkeComponent implements OnInit {
     this.isMonthDisabled = false;
     this.thongKeService.thongKeTungThangNam(this.selectedYear).subscribe(
       (data: ThongKeThangResponse[]) => {
-        console.log(data)
         if (!data || data.length === 0 || !data.some(item => item.tongDoanhThu > 0)) {
-          console.log('Không có dữ liệu doanh thu theo tháng.');
           this.destroyChart();
           return;
         }
         const labels: string[] = [];
-        const values: number[] = new Array(12).fill(0); // Mặc định 12 tháng có giá trị 0
+        const values: number[] = new Array(12).fill(0);
 
         data.forEach((item) => {
-          values[item.thang - 1] = item.tongDoanhThu; // Gán doanh thu vào đúng tháng
+          values[item.thang - 1] = item.tongDoanhThu;
         });
 
         for (let i = 1; i <= 12; i++) {
@@ -195,33 +177,25 @@ export class ThongkeComponent implements OnInit {
       }
     );
 
-    // Lấy thống kê tổng quan theo tháng 1 và năm mới chọn (tùy nhu cầu)
     this.thongKeService.getThongKeTongQuan(0, this.selectedYear).subscribe(
       (data: ThongKeResponse) => {
         this.thongKeData = data;
-        console.log("năm", this.thongKeData)
       },
       (error) => {
         console.error('Lỗi khi lấy thống kê tổng quan theo năm:', error);
       }
     );
-
   }
 
-  // Biểu đồ doanh thu hôm nay
   loadBieuDoHomNay(): void {
     this.thongKeService.thongKeHomNay().subscribe(
       (data: ThongKeHomNayResponse) => {
-        // Kiểm tra nếu dữ liệu rỗng hoặc doanh thu là 0 thì ẩn biểu đồ
         if (!data || data.tongDoanhThu === 0) {
-          console.log('Không có doanh thu hôm nay, xóa biểu đồ.');
           this.destroyChart();
           return;
         }
-
         const labels = ['Ngày hôm nay'];
         const values = [data.tongDoanhThu];
-
         this.renderChart(labels, values, 'Doanh thu hôm nay');
       },
       (error) => {
@@ -230,19 +204,15 @@ export class ThongkeComponent implements OnInit {
     );
   }
 
-
-  // Biểu đồ doanh thu theo năm
   loadBieuDoNam(): void {
     this.thongKeService.thongKeTungNam().subscribe(
       (data: ThongKeThangResponse[]) => {
         if (!data || data.length === 0 || !data.some(item => item.tongDoanhThu > 0)) {
-          console.log('Không có dữ liệu doanh thu theo năm.');
           this.destroyChart();
           return;
         }
         const labels = data.map((item) => `Năm ${item.thang}`);
         const values = data.map((item) => item.tongDoanhThu);
-        // Cập nhật danh sách năm (các năm có dữ liệu)
         this.years = Array.from(new Set(data.map(item => item.thang)));
         this.renderChart(labels, values, 'Doanh thu từng năm');
       },
@@ -252,154 +222,107 @@ export class ThongkeComponent implements OnInit {
     );
   }
 
-  // Vẽ biểu đồ cột
+  // --- Biểu đồ cột (màu hồng nhạt) ---
   renderChart(labels: string[], data: number[], label: string): void {
     this.destroyChart();
-
-    // Kiểm tra nếu tất cả giá trị trong `data` đều là 0 thì không vẽ biểu đồ
-    if (!data.some(value => value > 0)) {
-      console.log('Không có dữ liệu hợp lệ để hiển thị biểu đồ.');
-      return;
-    }
+    if (!data.some(value => value > 0)) return;
 
     const ctx = document.getElementById('chart') as HTMLCanvasElement;
-    if (!ctx) {
-      console.warn('Không tìm thấy phần tử canvas cho biểu đồ.');
-      return;
-    }
+    if (!ctx) return;
 
     this.chart = new Chart(ctx, {
-      type: 'bar', // Biểu đồ cột
+      type: 'bar',
       data: {
         labels: labels,
         datasets: [
           {
             label: label,
             data: data,
-            backgroundColor: 'rgba(54, 162, 235, 0.6)', // Màu xanh dương
-            borderColor: 'rgba(54, 162, 235, 1)',
+            backgroundColor: 'rgba(255, 99, 132, 0.6)', // Hồng nhạt
+            borderColor: 'rgba(255, 99, 132, 1)',
             borderWidth: 1,
           },
         ],
       },
       options: {
         responsive: true,
-        scales: {
-          y: {
-            beginAtZero: true, // Luôn bắt đầu từ 0
-          },
-        },
-        plugins: {
-          legend: {
-            display: true,
-          },
-        },
+        scales: { y: { beginAtZero: true } },
+        plugins: { legend: { display: true } },
       },
     });
   }
 
-  // Xóa biểu đồ cũ trước khi vẽ mới
   destroyChart(): void {
     if (this.chart) {
       this.chart.destroy();
       this.chart = null;
     }
   }
-  // Tải danh sách top sản phẩm bán chạy hôm nay
+
   loadTopSanPhamHomNay(): void {
     this.selectedTopType = '';
     this.daApDungTuyChinh = false;
-    // Reset tháng và năm về hiện tại
     this.topProductMonth = new Date().getMonth() + 1;
     this.topProductYear = new Date().getFullYear();
     this.thongKeService.topSanPhamHomNay(this.page, this.size).subscribe(
       (data: TopSanPhamResponse[]) => {
         this.topSanPhamData = data;
-        console.log(this.topSanPhamData)
         this.renderPieChart();
-      },
-      (error) => {
-        console.error('Lỗi khi lấy danh sách top sản phẩm hôm nay:', error);
       }
     );
   }
-  // Tải danh sách top sản phẩm bán chạy trong tháng này
+
   loadTopSanPhamThangNay(): void {
     this.selectedTopType = '';
     this.thongKeService.topSanPhamTheoThangVaNam(this.topProductMonth, this.topProductYear, this.page, this.size).subscribe(
       (data: TopSanPhamResponse[]) => {
         this.topSanPhamData = data;
         this.renderPieChart();
-      },
-      (error) => {
-        console.error('Lỗi khi lấy danh sách top sản phẩm tháng này:', error);
       }
     );
   }
 
-  // Tải danh sách top sản phẩm bán chạy trong năm nay
   loadTopSanPhamNamNay(): void {
     this.selectedTopType = '';
-    this.topProductMonth = 0
+    this.topProductMonth = 0;
     this.thongKeService.topSanPhamTheoNam(this.topProductYear, this.page, this.size).subscribe(
       (data: TopSanPhamResponse[]) => {
         this.topSanPhamData = data;
         this.renderPieChart();
-      },
-      (error) => {
-        console.error('Lỗi khi lấy danh sách top sản phẩm năm nay:', error);
       }
     );
   }
 
-  // Tải danh sách top sản phẩm bán chạy tất cả thời gian
   loadTopSanPhamTatCa(): void {
     this.selectedTopType = '';
-    // Reset tháng và năm về hiện tại
     this.topProductMonth = new Date().getMonth() + 1;
     this.topProductYear = new Date().getFullYear();
     this.thongKeService.topSanPhamTatCa(this.page, this.size).subscribe(
       (data: TopSanPhamResponse[]) => {
         this.topSanPhamData = data;
         this.renderPieChart();
-      },
-      (error) => {
-        console.error('Lỗi khi lấy danh sách top sản phẩm tất cả thời gian:', error);
       }
     );
   }
+
+  // --- Biểu đồ tròn (màu pastel) ---
   renderPieChart(): void {
-    if (typeof document === 'undefined') {
-      console.warn('Không thể vẽ biểu đồ vì document không tồn tại.');
-      return;
-    }
+    if (typeof document === 'undefined') return;
+    const topProducts = this.topSanPhamData.slice(0, 5);
+    const otherProducts = this.topSanPhamData.slice(5);
 
-    const topProducts = this.topSanPhamData.slice(0, 5); // Lấy 5 sản phẩm đầu tiên
-    const otherProducts = this.topSanPhamData.slice(5);  // Tất cả sản phẩm còn lại
-
-    const labels = topProducts.map(product => product.tenSanPham);
-    const data = topProducts.map(product => product.tongSoLuong);
-
-    // Kiểm tra nếu có sản phẩm còn lại thì mới thêm vào biểu đồ
+    const labels = topProducts.map(p => p.tenSanPham);
+    const data = topProducts.map(p => p.tongSoLuong);
     if (otherProducts.length > 0) {
       labels.push('Các sản phẩm khác');
-      data.push(otherProducts.reduce((sum, product) => sum + product.tongSoLuong, 0));
+      data.push(otherProducts.reduce((sum, p) => sum + p.tongSoLuong, 0));
     }
 
-
-    // Kiểm tra canvas tồn tại
     const canvas = document.getElementById('pieChart') as HTMLCanvasElement;
-    if (!canvas) {
-      console.warn('Không tìm thấy phần tử canvas cho biểu đồ tròn.');
-      return;
-    }
+    if (!canvas) return;
 
-    // Xóa biểu đồ cũ trước khi vẽ mới
-    if (this.pieChart) {
-      this.pieChart.destroy();
-    }
+    if (this.pieChart) this.pieChart.destroy();
 
-    // Vẽ biểu đồ tròn
     this.pieChart = new Chart(canvas.getContext('2d')!, {
       type: 'pie',
       data: {
@@ -408,8 +331,22 @@ export class ThongkeComponent implements OnInit {
           {
             label: 'Top sản phẩm bán chạy',
             data: data,
-            backgroundColor: ['#FF5733', '#33FF57', '#3357FF', '#FF33A8', '#FFD733', '#33FFF5'],
-            borderColor: ['#C70039', '#28A745', '#1F3C88', '#C71585', '#E6B800', '#00CED1'],
+            backgroundColor: [
+              '#FFB3BA', // Hồng pastel
+              '#BAE1FF', // Xanh dương pastel
+              '#BAFFC9', // Xanh lá pastel
+              '#FFFFBA', // Vàng pastel
+              '#FFDFBA', // Cam pastel
+              '#E0E0E0'  // Xám nhạt
+            ],
+            borderColor: [
+              '#FF6F61',
+              '#4A90E2',
+              '#77DD77',
+              '#F4E76E',
+              '#FF9F40',
+              '#999999'
+            ],
             borderWidth: 1,
           },
         ],
@@ -417,9 +354,7 @@ export class ThongkeComponent implements OnInit {
       options: {
         responsive: true,
         plugins: {
-          legend: {
-            position: 'top',
-          },
+          legend: { position: 'top' },
           tooltip: {
             callbacks: {
               label: (tooltipItem) => {
@@ -434,19 +369,7 @@ export class ThongkeComponent implements OnInit {
     });
   }
 
-
-
-
-
-
-
-
-
-
-
-
-  //khoang ngay
-  // Thêm phương thức xử lý
+  // --- Bộ lọc tùy chỉnh ---
   handleTypeChange(type: string): void {
     this.selectedType = type;
     if (type !== 'Tùy chỉnh') {
@@ -456,55 +379,47 @@ export class ThongkeComponent implements OnInit {
       this.thongKeData = null;
     }
   }
-  // Kiểm tra hợp lệ ngày
+
   isDateValid(): boolean {
     if (!this.startDate || !this.endDate) return false;
     return new Date(this.startDate) <= new Date(this.endDate);
   }
+
   applyCustomRange(): void {
     if (!this.isDateValid()) {
       this.errorMessage = 'Ngày bắt đầu phải trước ngày kết thúc';
       this.thongKeData = null;
-      this.destroyChart(); // Xóa biểu đồ nếu có
+      this.destroyChart();
       this.loadTopSanPhamTheoKhoangNgay();
       return;
     }
 
     this.errorMessage = null;
-
-    this.thongKeService
-      .thongKeTheoKhoangThoiGian(this.startDate!, this.endDate!)
-      .subscribe({
-        next: (data) => {
-          if (data && data.tongDoanhThu > 0) {
-            this.thongKeData = data;
-            this.renderCustomChart(); // Gọi vẽ biểu đồ cột tùy chỉnh
-          } else {
-            this.thongKeData = null;
-            this.destroyChart(); // Không có dữ liệu hợp lệ
-          }
-        },
-        error: (err) => {
-          this.errorMessage = 'Không có hóa đơn trong khoảng thời gian này';
+    this.thongKeService.thongKeTheoKhoangThoiGian(this.startDate!, this.endDate!).subscribe({
+      next: (data) => {
+        if (data && data.tongDoanhThu > 0) {
+          this.thongKeData = data;
+          this.renderCustomChart();
+        } else {
           this.thongKeData = null;
-          this.destroyChart(); // Xóa biểu đồ nếu lỗi
-          console.error(err);
+          this.destroyChart();
         }
-      });
+      },
+      error: () => {
+        this.errorMessage = 'Không có hóa đơn trong khoảng thời gian này';
+        this.thongKeData = null;
+        this.destroyChart();
+      }
+    });
   }
 
-  // Thêm phương thức renderCustomChart()
   renderCustomChart(): void {
     if (!this.thongKeData) return;
-
     const labels = [`${this.startDate} đến ${this.endDate}`];
     const data = [this.thongKeData.tongDoanhThu];
-
     this.renderChart(labels, data, 'Doanh thu theo khoảng thời gian');
   }
 
-
-  // Cập nhật phương thức load dữ liệu theo khoảng ngày
   loadTopSanPhamTheoKhoangNgay(): void {
     this.selectedTopType = 'Tùy chỉnh';
     if (!this.isTopDateValid()) {
@@ -512,57 +427,45 @@ export class ThongkeComponent implements OnInit {
       return;
     }
 
-    this.daApDungTuyChinh = true; // Đánh dấu đã áp dụng
-    this.resetTopSanPhamData(); // Xóa dữ liệu cũ
+    this.daApDungTuyChinh = true;
+    this.resetTopSanPhamData();
 
-    this.thongKeService
-      .topSanPhamTheoKhoangNgay(
-        this.topStartDate!,
-        this.topEndDate!,
-        this.topPage,
-        this.topSize
-      )
-      .subscribe({
-        next: (data) => {
-          this.topSanPhamData = data;
-          this.renderPieChart();
-          this.errorMessage = null;
-        },
-        error: (err) => {
-          this.topSanPhamData = [];
-          this.errorMessage = 'Không có dữ liệu trong khoảng thời gian này';
-          console.error(err);
-        }
-      });
+    this.thongKeService.topSanPhamTheoKhoangNgay(this.topStartDate!, this.topEndDate!, this.topPage, this.topSize).subscribe({
+      next: (data) => {
+        this.topSanPhamData = data;
+        this.renderPieChart();
+        this.errorMessage = null;
+      },
+      error: () => {
+        this.topSanPhamData = [];
+        this.errorMessage = 'Không có dữ liệu trong khoảng thời gian này';
+      }
+    });
   }
-
 
   isTopDateValid(): boolean {
     return this.topStartDate != null && this.topEndDate != null &&
       new Date(this.topStartDate) <= new Date(this.topEndDate);
   }
 
-  // Reset bộ lọc
   resetTopFilter(): void {
     this.topStartDate = null;
     this.topEndDate = null;
-    this.loadTopSanPhamTatCa(); // Hoặc load mặc định khác
+    this.loadTopSanPhamTatCa();
   }
-  // Thêm các phương thức mới
+
   chonCheDoTuyChinh(): void {
     this.selectedTopType = 'Tùy chỉnh';
     this.daApDungTuyChinh = false;
     this.resetTopSanPhamData();
   }
 
-  // Cập nhật phương thức reset dữ liệu
   resetTopSanPhamData(): void {
     this.topSanPhamData = [];
     this.errorMessage = null;
     this.destroyPieChart();
   }
 
-  // Phương thức hủy biểu đồ
   destroyPieChart(): void {
     if (this.pieChart) {
       this.pieChart.destroy();

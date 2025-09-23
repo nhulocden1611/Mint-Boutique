@@ -578,3 +578,136 @@ button:hover {
 .status-dropdown::-webkit-scrollbar-thumb:hover {
   background: #303a38;
 }
+/* Bổ sung CSS cho bảng hóa đơn */
+.table-don-off thead tr {
+  background-color: #1E3A5F !important; /* xanh đậm */
+  color: #fff !important;              /* chữ trắng */
+}
+
+.table-don-off table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.table-don-off th:first-child {
+  border-top-left-radius: 8px;
+}
+.table-don-off th:last-child {
+  border-top-right-radius: 8px;
+}
+.table-don-off tr:last-child td:first-child {
+  border-bottom-left-radius: 8px;
+}
+.table-don-off tr:last-child td:last-child {
+  border-bottom-right-radius: 8px;
+}
+/* Bọc khu vực tìm kiếm */
+.tim-kiem {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+  max-width: 100%; /* không tràn màn hình */
+}
+
+/* Lưới input: giữ khoảng cách vừa phải */
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px 20px; /* khoảng cách dọc nhỏ, ngang vừa */
+  margin-bottom: 12px;
+}
+
+/* Nhãn */
+.input-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Input & select to hơn */
+.input-field .input,
+.status-select,
+input[type="date"] {
+  width: 100%;
+  padding: 14px 16px;   /* to hơn */
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;      /* chữ lớn hơn */
+  transition: all 0.2s ease;
+  background: #f9fafb;
+  height: 44px;         /* tăng chiều cao */
+}
+
+.input-field .input:focus,
+.status-select:focus,
+input[type="date"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+  outline: none;
+  background: #fff;
+}
+
+/* Select trạng thái */
+.status-select-container {
+  width: 100%;
+}
+
+.status-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  height: 44px; /* đồng bộ chiều cao */
+}
+
+/* Dropdown */
+.status-dropdown {
+  margin-top: 6px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.status-option {
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.status-option:hover {
+  background: #f3f4f6;
+}
+
+/* Nút hành động */
+.search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.search-actions button {
+  background: #2563eb;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.search-actions button:hover {
+  background: #1e40af;
+}

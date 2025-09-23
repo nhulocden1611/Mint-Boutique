@@ -1,68 +1,76 @@
-/* Căn chỉnh bảng và thêm khoảng cách giữa các ô */
+/* =================== Bảng đơn hàng =================== */
 table {
   width: 100%;
-  border-collapse: collapse;  /* Gộp các đường viền lại với nhau */
+  border-collapse: collapse;
   margin-top: -30px;
 }
 
-/* Cài đặt kiểu đường viền cho bảng */
 th, td {
-  border: 0.5px solid #ddd;  /* Đường viền mỏng, màu xám nhạt */
-  padding: 10px 5px;  /* Khoảng cách bên trong các ô */
-  text-align: center;  /* Canh trái nội dung */
+  border: 0.5px solid #ddd;
+  padding: 10px 5px;
+  text-align: center;
   font-size: 12px;
 }
 
-/* Cài đặt kiểu cho tiêu đề bảng */
 th {
-  background-color: #303a38;  /* Màu nền xanh lá cây */
-  color: white;  /* Màu chữ trắng */
-  text-align: center;  /* Canh giữa tiêu đề */
+  background-color: #1E3A5F;
+  color: white;
+  text-align: center;
 }
 
-/* Đổi màu nền khi di chuột qua các hàng trong bảng */
 tr:hover {
-  background-color: #f2f2f2;  /* Màu nền nhạt khi di chuột qua hàng */
+  background-color: #f2f2f2;
 }
 
-/* Kiểu cho các hàng chẵn (có nền nhẹ để dễ đọc hơn) */
 tr:nth-child(even) {
-  background-color: #f9f9f9;  /* Nền màu sáng cho hàng chẵn */
+  background-color: #f9f9f9;
 }
 
-/* Định dạng các nút phân trang */
+/* =================== Nút =================== */
 button {
-  background-color: #303a38;  /* Màu nền xanh lá cây */
-  color: white;  /* Màu chữ trắng */
-  border: none;  /* Không viền */
-  cursor: pointer;  /* Con trỏ thay đổi thành tay khi hover */
-  border-radius: 5px;  /* Bo tròn góc */
-} 
-/* Nút phân trang bị vô hiệu hóa */
-button[disabled] {
-  background-color: #ccc;  /* Màu nền xám khi vô hiệu hóa */
-  cursor: not-allowed;  /* Con trỏ không thể click */
+  background-color: #1E3A5F;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
 }
-.xac-nhan{
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.xac-nhan {
   padding: 7px 7px;
   height: auto;
   font-size: 12px;
   width: 170px;
 }
-.xem-chi-tiet{
+
+.xem-chi-tiet {
   padding: 6px 12px;
 }
-/* Kiểu cho thông báo lỗi */
-p.error-message {
-  color: red;
-  font-size: 16px;
-  margin-top: 20px;
+
+button.btn-danger,
+button.btn-primary {
+  padding: 12px 36px;
+  font-size: 15px;
+  border-radius: 8px;
+  background-color: #1E3A5F;
+  color: white;
+  border: none;
 }
 
+button.btn-danger:hover,
+button.btn-primary:hover {
+  opacity: 0.85;
+}
+
+/* =================== Modal chính =================== */
 .modal {
   position: fixed;
   z-index: 1000;
-  left: 58%;
+  left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   width: 100%;
@@ -70,29 +78,26 @@ p.error-message {
   background-color: rgba(0, 0, 0, 0.4);
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .modal-content {
-  border-radius: 0; 
-  width: 900px;
-  max-height: 100vh;
+  border-radius: 12px;
+  width: 1000px;
+  max-height: 90vh;
   overflow-y: auto;
   position: relative;
   background-color: white;
-  border: none; /* Loại bỏ viền */
-  box-shadow: none; /* Loại bỏ hiệu ứng đổ bóng */
-  outline: none; /* Loại bỏ đường viền khi focus */
-}
-
-.invoice-container {
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  outline: none;
 }
 
 .modal-body {
   padding: 20px;
 }
 
+/* =================== Invoice =================== */
 .invoice-container {
   max-width: 900px;
   margin: 0 auto;
@@ -103,24 +108,24 @@ p.error-message {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
 }
 
-
-.invoice-header h3{
-  color: #303a38;
+.invoice-header h3 {
+  color: #1E3A5F;
   font-weight: bold;
+  font-size: 24px;
 }
 
 .invoice-code {
   font-weight: bold;
-  color: #303a38;
+  color: #1E3A5F;
+  font-size: 16px;
 }
 
+/* =================== Section =================== */
 .section {
   padding: 10px 0;
   border-bottom: 1px solid #e0e0e0;
-  
 }
 
 .section:last-child {
@@ -130,7 +135,7 @@ p.error-message {
 .section h3 {
   font-weight: bold;
   margin-bottom: 5px;
-  color: #303a38;
+  color: #1E3A5F;
   font-size: 1.1em;
 }
 
@@ -139,156 +144,77 @@ p.error-message {
   color: #303a38;
 }
 
-/* Chi tiết hóa đơn - Hiển thị ảnh và thông tin cùng hàng */
+/* =================== Chi tiết sản phẩm =================== */
 .invoice-details-item {
-display: flex; /* Sử dụng Flexbox để chia layout thành 2 cột */
-justify-content: space-between; /* Đặt khoảng cách giữa ảnh và thông tin */
-align-items: center; /* Căn chỉnh theo chiều dọc */
-padding-bottom: 10px;
-border-bottom: 1px solid #ddd; /* Dấu gạch ngăn giữa các sản phẩm */
-margin-bottom: 10px; /* Thêm khoảng cách giữa các mục */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
 }
 
-/* Xóa dấu gạch ngăn cho phần tử cuối cùng */
 .invoice-details-item:last-child {
   border-bottom: none;
 }
 
-/* Định dạng cho ảnh */
 .invoice-details-item img {
-  width: 110px; /* Giảm kích thước ảnh */
-  height: 110px; /* Giảm chiều cao ảnh */
-  object-fit: cover; /* Đảm bảo ảnh không bị méo */
-  margin-right: 20px; /* Khoảng cách giữa ảnh và thông tin */
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  margin-right: 20px;
 }
 
-/* Thông tin sản phẩm - Nằm bên phải ảnh */
 .invoice-details-info {
-  flex: 1; /* Chiếm hết không gian còn lại */
+  flex: 1;
   padding-left:10px;
 }
 
-/* Định dạng tiêu đề sản phẩm */
 .invoice-details-info p {
-margin: 4px 0; /* Khoảng cách giữa các đoạn văn */
-color: #303a38; /* Màu chữ */
+  margin: 4px 0;
+  color: #303a38;
 }
 
-/* Đảm bảo giá trị hiển thị đẹp và rõ ràng */
 .invoice-details-info p strong {
-font-weight: bold;
-color: #303a38;
+  font-weight: bold;
+  color: #303a38;
 }
 
-
-.button-container {
+/* =================== Cancel Hóa đơn =================== */
+.cancelHoaDon {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  padding: 15px;
   margin-top: 20px;
-  text-align: center;
-}
-
-button {
-  margin: 5px;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button.btn-danger {
-  background-color: #303a38;
-  color: white;
-  border-radius: 30px;
-  border: none;
-}
-
-button.btn-primary {
-  background-color: #303a38;
-  color: white;
-  border: none;
-  border-radius: 30px;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-.cancelHoaDon {
-  background-color: #f8d7da; /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
-  border: 1px solid #f5c6cb; /* Viền màu đỏ nhạt */
-  border-radius: 5px; /* Bo góc */
-  padding: 15px; /* Khoảng cách giữa nội dung và viền */
-  margin-top: 15px; /* Khoảng cách với các phần khác */
-  text-align: left; /* Căn giữa nội dung */
-  font-size: 20px; /* Kích thước chữ */
+  text-align: left;
+  font-size: 20px;
 }
 
 .cancelHoaDon p {
-  font-weight: bold; /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
-  color: red; /* Màu chữ đỏ đậm để nổi bật */
+  font-weight: bold;
+  color: red;
 }
 
 .cancelHoaDon small {
   display: block;
-  margin-top: 10px; /* Khoảng cách với phần nội dung chính */
-  font-style: italic; /* Làm nghiêng ngày hoàn thành */
-  color: #6c757d; /* Màu xám nhạt cho ngày hoàn thành */
+  margin-top: 10px;
+  font-style: italic;
+  color: #6c757d;
 }
 
-
-.cancelHoaDon {
-  background-color: #f8d7da; /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
-  border: 1px solid #f5c6cb; /* Viền màu đỏ nhạt */
-  border-radius: 5px; /* Bo góc */
-  padding: 15px; /* Khoảng cách giữa nội dung và viền */
-  margin-top: 20px; /* Khoảng cách với các phần khác */
-  text-align: left; /* Căn giữa nội dung */
-  font-size: 20px; /* Kích thước chữ */
-}
-
-.cancelHoaDon p {
-  font-weight: bold; /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
-  color: red; /* Màu chữ đỏ đậm để nổi bật */
-}
-
-.cancelHoaDon small {
-  display: block;
-  margin-top: 10px; /* Khoảng cách với phần nội dung chính */
-  font-style: italic; /* Làm nghiêng ngày hoàn thành */
-  color: #6c757d; /* Màu xám nhạt cho ngày hoàn thành */
-}
-
-.cancelHoaDon {
-  background-color: #f8d7da; /* Màu nền nhẹ nhàng (màu đỏ nhạt) */
-  border: 1px solid #f5c6cb; /* Viền màu đỏ nhạt */
-  border-radius: 5px; /* Bo góc */
-  padding: 15px; /* Khoảng cách giữa nội dung và viền */
-  margin-top: 20px; /* Khoảng cách với các phần khác */
-  text-align: left; /* Căn giữa nội dung */
-  font-size: 20px; /* Kích thước chữ */
-}
-
-.cancelHoaDon p {
-  font-weight: bold; /* Làm đậm văn bản "Đơn hàng đã bị hủy" */
-  color: red; /* Màu chữ đỏ đậm để nổi bật */
-}
-
-.cancelHoaDon small {
-  display: block;
-  margin-top: 10px; /* Khoảng cách với phần nội dung chính */
-  font-style: italic; /* Làm nghiêng ngày hoàn thành */
-  color: #6c757d; /* Màu xám nhạt cho ngày hoàn thành */
-}
-
+/* =================== Modal nhập lý do hủy =================== */
 .modal-overlay-huy {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Nền tối mờ */
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Đảm bảo nằm trên tất cả */
+  z-index: 1000;
 }
 
 .modal-huy {
@@ -346,180 +272,151 @@ button:hover {
   border: none;
 }
 
-/* Hiệu ứng fade */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Container cho bộ lọc trạng thái */
+/* =================== Bộ lọc trạng thái =================== */
 .status-filter-container {
-background-color: #f8f9fa; /* Màu nền nhẹ nhàng */
-padding: 15px; /* Thêm khoảng cách trong khung */
-border-radius: 8px; /* Bo góc nhẹ cho khung */
-box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Tạo bóng mờ cho khung */
-margin-bottom: 20px; /* Khoảng cách dưới phần bộ lọc */
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
 }
 
-/* Phần lọc trạng thái */
 .status-filter {
-display: flex;
-justify-content: flex-start;
-gap: 20px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
 }
 
-/* Style cho các tab lọc trạng thái */
 .status-filter button {
-padding: 12px 20px;
-font-size: 14px;
-font-weight: 500;
-text-transform: capitalize;
-border: none;
-background-color: transparent;
-color: #333;
-cursor: pointer;
-transition: all 0.3s ease;
-border-bottom: 2px solid transparent; /* Dòng gạch chân */
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  background-color: transparent;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
 }
 
-/* Hiệu ứng hover cho tab */
 .status-filter button:hover {
-color: #303a38;
-border-bottom: 2px solid #303a38; /* Dòng gạch chân khi hover */
+  color: #1E3A5F;
+  border-bottom: 2px solid #1E3A5F;
 }
 
-/* Định nghĩa trạng thái được chọn (active) */
 .status-filter button.active {
-color: #303a38; /* Màu chữ khi active */
-font-weight: 600; /* Đậm hơn */
-border-bottom: 2px solid #303a38; /* Dòng gạch chân màu cam khi active */
+  color: #1E3A5F;
+  font-weight: 600;
+  border-bottom: 2px solid #1E3A5F;
 }
 
-/* Tạo hiệu ứng khi focus vào tab */
 .status-filter button:focus {
-outline: none;
-border-bottom: 2px solid #303a38; /* Dòng gạch chân sáng lên khi focus */
+  outline: none;
+  border-bottom: 2px solid #1E3A5F;
 }
 
+/* =================== Input tìm kiếm =================== */
 .input-field {
-display: flex;
-flex-direction: column;
-position: relative;
-padding: 10px 10px 10px 10px;
-color: #303a38;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 10px;
+  color: #303a38;
 }
+
 .input {
-height: 30px; /* Giảm chiều cao */
-width: 100%; /* Giảm chiều rộng nếu cần */
-max-width: 250px; /* Giảm chiều rộng tối đa nếu cần */
-background: transparent;
-border: none;
-border-bottom: 1px solid #303a38;
-outline: none;
-margin-bottom: 30px; /* Giảm khoảng cách dưới */
-color: #303a38;
+  height: 30px;
+  width: 100%;
+  max-width: 250px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #1E3A5F;
+  outline: none;
+  margin-bottom: 30px;
+  color: #303a38;
 }
 
-/* Đảm bảo các input trường hiển thị trên một hàng */
 .input-field-container {
-display: flex;
-gap: 130px;
-margin-bottom: 20px;
-}
-.btn-primary{
-padding: 10px 70px;
+  display: flex;
+  gap: 130px;
+  margin-bottom: 20px;
 }
 
-.btn-danger{
-padding: 10px 40px;
-}
-.btn {
-display: flex;
-justify-content: center; /* Aligns items horizontally in the center */
-
-}
-
+/* =================== Step tracker =================== */
 .status-tracker {
-display: flex;
-align-items: center;
-justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .status-step {
-display: flex;
-flex-direction: column;
-align-items: center;
-flex: 1;
-position: relative;
-white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  white-space: nowrap;
 }
+
 .status-icon {
-width: 40px;
-height: 40px;
-border: 3px solid #ccc;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 20px;
-margin-bottom: 5px;
-background-color: #fff;
-transition: all 0.3s;
+  width: 55px;
+  height: 55px;
+  border: 3px solid #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 8px;
+  background-color: #fff;
+  transition: all 0.3s;
 }
 
 .status-step p {
-margin: 0;
-color: #303a38;
-font-weight: bold;
-font-size: 15px;
-}
-
-.status-step small {
-color: #888;
+  margin: 0;
+  color: #1E3A5F;
+  font-weight: bold;
+  font-size: 16px;
 }
 
 .status-line {
-height: 3px;
-background-color: black;
-flex: 1;
-transition: all 0.3s;
+  height: 4px;
+  background-color: #ccc;
+  flex: 1;
+  transition: all 0.3s;
 }
 
-/* Trạng thái đã hoàn thành */
 .status-step.active .status-icon {
-border-color: #28a745;
-background-color: #28a745;
-color: #fff;
+  border-color: #28a745;
+  background-color: #28a745;
+  color: #fff;
 }
 
 .status-step.active p {
-color: #28a745;
+  color: #28a745;
 }
 
 .status-line.active {
-background-color: #28a745;
+  background-color: #28a745;
 }
 
+/* =================== Phân trang =================== */
 .pagination {
-display: flex;
-justify-content: center; 
-
-
-margin-top: 20px;        
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
 }
 
-.preve{
-padding: 5px 10px;
+.preve, .next {
+  padding: 5px 10px;
 }
-.next{
-padding: 5px 10px;
-}
+
+/* =================== Modal sản phẩm nợ =================== */
 .modal-no {
   position: fixed;
   top: 0;
@@ -543,7 +440,6 @@ padding: 5px 10px;
   overflow: hidden;
 }
 
-/* Nút đóng modal */
 .close-button {
   position: absolute;
   top: 10px;
@@ -555,10 +451,9 @@ padding: 5px 10px;
   color: #555;
 }
 
-/* Vùng chứa bảng có cuộn */
 .table-scroll-container {
   padding-top: 30px;
-  max-height: none; /* không giới hạn, sẽ hiển thị đầy đủ */
+  max-height: none;
 }
 
 .table-no {
@@ -571,11 +466,11 @@ padding: 5px 10px;
   padding: 8px;
   text-align: left;
 }
-/* Sticky header cho thead */
+
 .table-no thead th {
   position: sticky;
   top: 0;
   z-index: 1;
+  background-color: #1E3A5F;
+  color: white;
 }
-
-
