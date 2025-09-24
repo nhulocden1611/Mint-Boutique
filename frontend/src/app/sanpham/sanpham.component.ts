@@ -1192,116 +1192,139 @@ export class SanphamComponent implements OnInit {
       default: return {};
     }
   }
-  // validate thuộc tính
   validateThuocTinh(): Promise<boolean> {
-    return new Promise((resolve) => {
-      this.validationErrors = {}; // Reset lỗi trước khi kiểm tra
-      const request = this.getSelectedRequest();
-      // Kiểm tra tên không được để trống
-      if (!request.ten || request.ten.trim() === '') {
-        this.validationErrors["ten"] = 'Tên thuộc tính không được để trống';
+  return new Promise((resolve) => {
+    this.validationErrors = {}; 
+    const request = this.getSelectedRequest();
+    const ten = request.ten ? request.ten.trim() : '';
+
+    // Kiểm tra tên không được để trống
+    if (!ten) {
+      this.validationErrors["ten"] = 'Tên thuộc tính không được để trống';
+    }
+
+    // Kiểm tra trạng thái
+    if (request.trangThai === undefined || request.trangThai === null || request.trangThai === '') {
+      this.validationErrors["trangThai"] = 'Hãy chọn trạng thái';
+    }
+
+    // Kiểm tra riêng cho size
+    if (this.selectedThuocTinh === 'size' && ten) {
+      const regex = /^[A-Za-z0-9]+$/;
+
+      if (!regex.test(ten)) {
+        this.validationErrors["ten"] = 'Size chỉ được nhập chữ hoặc số, không chứa ký tự đặc biệt';
       }
-      // Kiểm tra trạng thái phải được chọn
-      if (request.trangThai === undefined || request.trangThai === null || request.trangThai === '') {
-        this.validationErrors["trangThai"] = 'Hãy chọn trạng thái';
+    }
+
+    // Nếu có lỗi trước đó thì không cần gọi API
+    if (Object.keys(this.validationErrors).length > 0) {
+      resolve(false);
+      return;
+    }
+
+    // Kiểm tra tên có bị trùng không
+    this.sanphamService.checkTenExists(ten, this.selectedThuocTinh).subscribe((exists: boolean) => {
+      if (exists) {
+        this.validationErrors["ten"] = 'Tên thuộc tính đã tồn tại';
       }
-      // Kiểm tra riêng cho từng thuộc tính
-      if (this.selectedThuocTinh === 'size') {
-        const validSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
-        if (!validSizes.includes(request.ten.toUpperCase())) {
-          this.validationErrors["ten"] = 'Size chỉ được nhập XS, S, M, L, XL, XXL, XXXL';
-        }
-      }
-      // Kiểm tra tên có bị trùng không (gọi API để kiểm tra)
-      this.sanphamService.checkTenExists(request.ten, this.selectedThuocTinh).subscribe((exists: boolean) => {
-        if (exists) {
-          this.validationErrors["ten"] = 'Tên thuộc tính đã tồn tại';
-        }
-        // Trả về kết quả kiểm tra
-        resolve(Object.keys(this.validationErrors).length === 0);
-      });
+      resolve(Object.keys(this.validationErrors).length === 0);
     });
-  }
-  // thêm thuộc tính
+  });
+}
+
   addThuocTinh() {
-    const confirmed = confirm("Bạn có chắc chắn muốn thêm thuộc tính?");
-    if (!confirmed) return;
-    this.validateThuocTinh().then((isValid) => {
-      if (!isValid) {
-        let errorMessages = Object.values(this.validationErrors).join('\n');
+  const confirmed = confirm("Bạn có chắc chắn muốn thêm thuộc tính?");
+  if (!confirmed) return;
+
+  this.validateThuocTinh().then((isValid) => {
+    
+    if (!isValid) {
+      let errorMessages = Object.values(this.validationErrors).join('\n');
+      alert(errorMessages); // hiện lỗi validate ở FE
+      return;
+    }
+
+    const ngayTao = new Date().toISOString().split('T')[0];
+    const ngaySua = ngayTao;
+    let request;
+    let apiCall;
+
+    switch (this.selectedThuocTinh) {
+      case 'thuongHieu':
+        this.thuongHieuRequest.ngayTao = ngayTao;
+        this.thuongHieuRequest.ngaySua = ngaySua;
+        request = this.thuongHieuRequest;
+        apiCall = this.sanphamService.addThuongHieu(request);
+        break;
+
+      case 'chatLieu':
+        this.chatLieuRequest.ngayTao = ngayTao;
+        this.chatLieuRequest.ngaySua = ngaySua;
+        request = this.chatLieuRequest;
+        apiCall = this.sanphamService.addChatLieu(request);
+        break;
+
+      case 'coAo':
+        this.coAoRequest.ngayTao = ngayTao;
+        this.coAoRequest.ngaySua = ngaySua;
+        request = this.coAoRequest;
+        apiCall = this.sanphamService.addCoAo(request);
+        break;
+
+      case 'mauSac':
+        this.mauSacRequest.ngayTao = ngayTao;
+        this.mauSacRequest.ngaySua = ngaySua;
+        request = this.mauSacRequest;
+        apiCall = this.sanphamService.addMauSac(request);
+        break;
+
+      case 'size':
+        this.sizeRequest.ngayTao = ngayTao;
+        this.sizeRequest.ngaySua = ngaySua;
+        request = this.sizeRequest;
+        apiCall = this.sanphamService.addSize(request);
+        break;
+
+      case 'xuatXu':
+        this.xuatXuRequest.ngayTao = ngayTao;
+        this.xuatXuRequest.ngaySua = ngaySua;
+        request = this.xuatXuRequest;
+        apiCall = this.sanphamService.addXuatXu(request);
+        break;
+
+      default:
+        alert('Vui lòng chọn thuộc tính cần thêm!');
         return;
-      }
+    }
 
-      const ngayTao = new Date().toISOString().split('T')[0];
-      const ngaySua = ngayTao;
-      let request;
-      let apiCall;
+    console.log("📤 Request gửi đi:", request); // log để kiểm tra
 
-      switch (this.selectedThuocTinh) {
-        case 'thuongHieu':
-          this.thuongHieuRequest.ngayTao = ngayTao;
-          this.thuongHieuRequest.ngaySua = ngaySua;
-          request = this.thuongHieuRequest;
-          apiCall = this.sanphamService.addThuongHieu(request);
-          break;
+    apiCall.subscribe({
+      next: (response) => {
+        alert('✅ Thêm thành công!');
+        this.loadData();
+        this.resetForm();
+      },
+      error: (error) => {
+        console.error("❌ Lỗi khi thêm thuộc tính:", error);
 
-        case 'chatLieu':
-          this.chatLieuRequest.ngayTao = ngayTao;
-          this.chatLieuRequest.ngaySua = ngaySua;
-          request = this.chatLieuRequest;
-          apiCall = this.sanphamService.addChatLieu(request);
-          break;
-
-        case 'coAo':
-          this.coAoRequest.ngayTao = ngayTao;
-          this.coAoRequest.ngaySua = ngaySua;
-          request = this.coAoRequest;
-          apiCall = this.sanphamService.addCoAo(request);
-          break;
-
-        case 'mauSac':
-          this.mauSacRequest.ngayTao = ngayTao;
-          this.mauSacRequest.ngaySua = ngaySua;
-          request = this.mauSacRequest;
-          apiCall = this.sanphamService.addMauSac(request);
-          break;
-
-        case 'size':
-          this.sizeRequest.ngayTao = ngayTao;
-          this.sizeRequest.ngaySua = ngaySua;
-          request = this.sizeRequest;
-          apiCall = this.sanphamService.addSize(request);
-          break;
-
-        case 'xuatXu':
-          this.xuatXuRequest.ngayTao = ngayTao;
-          this.xuatXuRequest.ngaySua = ngaySua;
-          request = this.xuatXuRequest;
-          apiCall = this.sanphamService.addXuatXu(request);
-          break;
-
-        default:
-          alert('Vui lòng chọn thuộc tính cần thêm!');
-          return;
-      }
-
-      apiCall.subscribe({
-        next: (response) => {
-          alert('Thêm thành công!');
-          this.loadData();
-          this.resetForm();
-        },
-        error: (error) => {
-          if (error.status === 403) {
-            alert('Bạn không có quyền truy cập chức năng này.');
+        if (error.status === 403) {
+          alert('Bạn không có quyền truy cập chức năng này.');
+        } else {
+          // Nếu backend có message cụ thể thì show ra
+          const backendMsg = error.error?.message || error.error?.error || null;
+          if (backendMsg) {
+            alert(`Thêm thất bại: ${backendMsg}`);
           } else {
             alert('Thêm thất bại! Vui lòng thử lại.');
           }
-          console.error("Lỗi khi thêm thuộc tính:", error);
         }
-      });
+      }
     });
-  }
+  });
+}
+
 
   // load lại input khi thêm xong thuộc tính
   resetForm() {

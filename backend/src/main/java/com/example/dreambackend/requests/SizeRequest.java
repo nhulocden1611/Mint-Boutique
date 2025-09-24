@@ -16,9 +16,10 @@ public class SizeRequest {
 
     private String ma;
 
-    @NotBlank(message = "Size không được để trống")
-    @Pattern(regexp = "XS|S|M|L|XL|XXL|XXXL", message = "Size phải là XS, S, M, L, XL, XXL, XXXL")
+    @NotBlank(message = "Tên size không được để trống")
+    @Pattern(regexp = "^[A-Za-z0-9]+$", message = "Size chỉ được nhập chữ hoặc số (không ký tự đặc biệt)")
     private String ten;
+
 
     private LocalDate ngayTao;
 
